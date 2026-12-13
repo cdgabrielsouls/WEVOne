@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "dev:server": "node server/src/index.ts",
-    "build": "npm run db:generate && tsc -b && vite build",
+    "build": "npm run db:generate && tsc -b && NODE_ENV=production vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "db:generate": "prisma generate --schema server/prisma/schema.prisma",
