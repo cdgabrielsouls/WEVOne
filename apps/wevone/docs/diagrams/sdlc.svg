@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 0 1070 540" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 2. Agile software development life cycle</title>
+  <desc id="desc">Six Agile stages define and refine HOA needs, design and build a feature increment, test it, and review it with stakeholders. Feedback informs the next short iteration.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#c8c8c8"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect x="-70" width="1070" height="540" fill="#fff"/>
+  <rect x="-70" width="1070" height="540" fill="url(#dots)"/>
+  <rect x="90" y="8" width="820" height="44" rx="6" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <g fill="#111" font-family="Arial, sans-serif">
+    <text x="500" y="40" text-anchor="middle" font-size="25" font-weight="700">Figure 2. Agile Software Development Life Cycle</text>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M320 151 H390"/>
+    <path d="M610 151 H680"/>
+    <path d="M790 202 V332"/>
+    <path d="M680 383 H610"/>
+    <path d="M390 383 H320"/>
+    <path d="M100 383 H65 V151 H100"/>
+  </g>
+  <g fill="#fff" stroke="#111" stroke-width="2.5">
+    <rect x="8" y="180" width="48" height="174" rx="4"/>
+    <rect x="100" y="100" width="220" height="102" rx="6"/>
+    <rect x="390" y="100" width="220" height="102" rx="6"/>
+    <rect x="680" y="100" width="220" height="102" rx="6"/>
+    <rect x="680" y="332" width="220" height="102" rx="6"/>
+    <rect x="390" y="332" width="220" height="102" rx="6"/>
+    <rect x="100" y="332" width="220" height="102" rx="6"/>
+    <rect x="350" y="235" width="300" height="75" rx="8"/>
+  </g>
+  <g fill="#111" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="210" y="132" font-size="18" font-weight="700">01. Planning</text>
+    <text x="210" y="158" font-size="14">Prioritize HOA needs</text>
+    <text x="210" y="178" font-size="14">Set the iteration goal</text>
+    <text x="500" y="132" font-size="18" font-weight="700">02. Analysis</text>
+    <text x="500" y="158" font-size="14">Refine resident, staff and</text>
+    <text x="500" y="178" font-size="14">admin requirements</text>
+    <text x="790" y="132" font-size="18" font-weight="700">03. Design</text>
+    <text x="790" y="158" font-size="14">Map screens, data and</text>
+    <text x="790" y="178" font-size="14">access flows</text>
+    <text x="790" y="364" font-size="18" font-weight="700">04. Development</text>
+    <text x="790" y="390" font-size="14">Build prioritized features</text>
+    <text x="790" y="410" font-size="14">as a working increment</text>
+    <text x="500" y="364" font-size="18" font-weight="700">05. Testing</text>
+    <text x="500" y="390" font-size="14">Check roles, dues, payments</text>
+    <text x="500" y="410" font-size="14">and notification flows</text>
+    <text x="210" y="364" font-size="18" font-weight="700">06. Stakeholder Review</text>
+    <text x="210" y="390" font-size="14">Demo increment; capture</text>
+    <text x="210" y="410" font-size="14">feedback and acceptance</text>
+    <text x="500" y="266" font-size="17" font-weight="700">ITERATIVE DELIVERY</text>
+    <text x="500" y="289" font-size="13">Tested feature increment + feedback</text>
+  </g>
+  <text x="32" y="267" transform="rotate(-90 32 267)" text-anchor="middle" fill="#111" font-family="Arial, sans-serif" font-size="14">Feedback informs next cycle</text>
+</svg>

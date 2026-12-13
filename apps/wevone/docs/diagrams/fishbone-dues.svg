@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 900" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 3. Fishbone — Time-consuming HOA dues collection</title>
+  <desc id="desc">Potential causes of time-consuming dues collection and reconciliation, grouped into manpower, methods, machines, materials, measurement and environment for validation with HOA stakeholders.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#c8c8c8"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1800" height="900" fill="#fff"/>
+  <rect width="1800" height="900" fill="url(#dots)"/>
+  <g fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="80" y="10" width="1640" height="48" rx="5"/>
+    <rect x="250" y="66" width="1300" height="32" rx="4"/>
+    <rect x="130" y="110" width="200" height="42" rx="4"/>
+    <rect x="600" y="110" width="200" height="42" rx="4"/>
+    <rect x="1070" y="110" width="200" height="42" rx="4"/>
+    <rect x="130" y="754" width="200" height="42" rx="4"/>
+    <rect x="600" y="754" width="200" height="42" rx="4"/>
+    <rect x="1070" y="754" width="200" height="42" rx="4"/>
+    <rect x="30" y="170" width="190" height="72" rx="4"/>
+    <rect x="240" y="170" width="190" height="72" rx="4"/>
+    <rect x="500" y="170" width="190" height="72" rx="4"/>
+    <rect x="710" y="170" width="190" height="72" rx="4"/>
+    <rect x="970" y="170" width="190" height="72" rx="4"/>
+    <rect x="1180" y="170" width="190" height="72" rx="4"/>
+    <rect x="30" y="650" width="190" height="72" rx="4"/>
+    <rect x="240" y="650" width="190" height="72" rx="4"/>
+    <rect x="500" y="650" width="190" height="72" rx="4"/>
+    <rect x="710" y="650" width="190" height="72" rx="4"/>
+    <rect x="970" y="650" width="190" height="72" rx="4"/>
+    <rect x="1180" y="650" width="190" height="72" rx="4"/>
+    <path d="M1390 350 H1640 Q1760 450 1640 550 H1390 Z"/>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="2.5">
+    <path d="M80 450 H1390" marker-end="url(#arrow)"/>
+    <path d="M230 450 V300 M700 450 V300 M1170 450 V300"/>
+    <path d="M230 450 V620 M700 450 V620 M1170 450 V620"/>
+    <path d="M125 242 L210 300 M335 242 L250 300 M595 242 L680 300 M805 242 L720 300 M1065 242 L1150 300 M1275 242 L1190 300"/>
+    <path d="M125 650 L210 620 M335 650 L250 620 M595 650 L680 620 M805 650 L720 620 M1065 650 L1150 620 M1275 650 L1190 620"/>
+  </g>
+  <g fill="#111" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="900" y="42" font-size="25" font-weight="700">Figure 3. Fishbone — Time-consuming HOA dues collection</text>
+    <text x="900" y="88" font-size="15">Potential contributing causes for validation with HOA stakeholders</text>
+    <text x="230" y="137" font-size="18" font-weight="700">MANPOWER</text>
+    <text x="700" y="137" font-size="18" font-weight="700">METHODS</text>
+    <text x="1170" y="137" font-size="18" font-weight="700">MACHINES</text>
+    <text x="230" y="781" font-size="18" font-weight="700">MATERIALS</text>
+    <text x="700" y="781" font-size="18" font-weight="700">MEASUREMENT</text>
+    <text x="1170" y="781" font-size="18" font-weight="700">ENVIRONMENT</text>
+    <text x="125" y="196" font-size="14">Manual cash and online</text>
+    <text x="125" y="216" font-size="14">payment verification</text>
+    <text x="335" y="196" font-size="14">Limited staff time</text>
+    <text x="335" y="216" font-size="14">during collection periods</text>
+    <text x="595" y="196" font-size="14">Separate recording steps</text>
+    <text x="595" y="216" font-size="14">for each payment channel</text>
+    <text x="805" y="196" font-size="14">Manual follow-up for</text>
+    <text x="805" y="216" font-size="14">overdue payments</text>
+    <text x="1065" y="196" font-size="14">Payment status may need</text>
+    <text x="1065" y="216" font-size="14">separate confirmation</text>
+    <text x="1275" y="196" font-size="14">Collection tools may not</text>
+    <text x="1275" y="216" font-size="14">share one account view</text>
+    <text x="125" y="676" font-size="14">Cash receipts and online</text>
+    <text x="125" y="696" font-size="14">proofs kept separately</text>
+    <text x="335" y="676" font-size="14">Paper records may need</text>
+    <text x="335" y="696" font-size="14">manual re-entry</text>
+    <text x="595" y="676" font-size="14">Balances checked</text>
+    <text x="595" y="696" font-size="14">household by household</text>
+    <text x="805" y="676" font-size="14">Collection totals need</text>
+    <text x="805" y="696" font-size="14">manual reconciliation</text>
+    <text x="1065" y="676" font-size="14">Residents use different</text>
+    <text x="1065" y="696" font-size="14">payment channels and times</text>
+    <text x="1275" y="676" font-size="14">Network delays may slow</text>
+    <text x="1275" y="696" font-size="14">payment confirmation</text>
+    <text x="1570" y="412" font-size="18" font-weight="700">Time-consuming</text>
+    <text x="1570" y="438" font-size="18" font-weight="700">HOA dues</text>
+    <text x="1570" y="464" font-size="18" font-weight="700">collection and</text>
+    <text x="1570" y="490" font-size="18" font-weight="700">reconciliation</text>
+  </g>
+</svg>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WEVOne System Diagrams</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #111;
+        background: #fff;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #fff;
+        background-image: radial-gradient(#b8b8b8 0.75px, transparent 0.75px);
+        background-size: 16px 16px;
+      }
+
+      header {
+        padding: 2rem clamp(1rem, 5vw, 4rem) 1rem;
+        border-bottom: 1px solid #111;
+        background: rgb(255 255 255 / 94%);
+      }
+
+      h1, h2, p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+        font-size: clamp(1.7rem, 4vw, 2.5rem);
+      }
+
+      header p, .scope-note {
+        max-width: 76ch;
+        margin-bottom: 0;
+        line-height: 1.55;
+      }
+
+      .download-link {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.65rem 0.9rem;
+        border: 1px solid #111;
+        background: #fff;
+        color: #111;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .download-link:hover,
+      .download-link:focus-visible {
+        text-decoration: underline;
+      }
+
+      main {
+        display: grid;
+        gap: 1.5rem;
+        padding: 1.5rem clamp(1rem, 5vw, 4rem) 3rem;
+      }
+
+      section {
+        min-width: 0;
+        padding: 1.25rem;
+        border: 1px solid #111;
+        background: rgb(255 255 255 / 86%);
+      }
+
+      section h2 {
+        margin-bottom: 0.25rem;
+        font-size: 1.15rem;
+      }
+
+      .source-link {
+        display: inline-block;
+        margin: 0 0 0.75rem;
+        color: #111;
+        font-size: 0.9rem;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+      }
+
+      .diagram-caption {
+        margin: 0.75rem 0 0;
+        font-weight: 600;
+      }
+
+      .diagram {
+        overflow-x: auto;
+        padding: 0.75rem;
+        background-color: #fff;
+        background-image: radial-gradient(#c6c6c6 0.65px, transparent 0.65px);
+        background-size: 14px 14px;
+      }
+
+      .diagram svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      .diagram img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .diagram svg .attributeBoxEven,
+      .diagram svg .attributeBoxOdd {
+        fill: #fff !important;
+      }
+
+      .diagram svg marker path {
+        fill: #111 !important;
+      }
+
+      .error {
+        padding: 0.75rem;
+        border: 1px solid #111;
+        background: #fff;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        header, section {
+          background: #fff;
+        }
+
+        section {
+          break-inside: avoid;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>WEVOne System Diagrams</h1>
+      <p>System-specific diagrams for the Wood Estate Village Phase 1 community portal. Figure numbers follow the requested documentation order. White dotted canvas, black-only diagram elements.</p>
+      <a class="download-link" href="./WEVOne-diagrams-PNG.zip" download>Download all PNG diagrams (.zip)</a>
+      <a class="download-link" href="./WEVOne-fishbone-diagrams.zip" download>Download the three fishbone PNGs (.zip)</a>
+    </header>
+    <main>
+      <section data-diagram="conceptual-framework.mmd">
+        <h2>Figure 1. Conceptual Framework</h2>
+        <a class="source-link" href="./conceptual-framework.mmd">Open Mermaid source</a>
+        <div class="diagram" aria-live="polite"></div>
+      </section>
+      <section data-image="sdlc.svg">
+        <h2>Figure 2. Agile SDLC Model</h2>
+        <a class="source-link" href="./sdlc.svg">Open SVG source</a>
+        <div class="diagram"><img src="./sdlc.svg" alt="Six-stage Agile cycle from planning through stakeholder review, delivering a tested feature increment with feedback for the next cycle"></div>
+      </section>
+      <section data-image="fishbone-dues.svg">
+        <h2>Figure 3. Fishbone — Time-consuming HOA Dues Collection</h2>
+        <a class="source-link" href="./fishbone-dues.svg">Open SVG source</a>
+        <div class="diagram"><img src="./fishbone-dues.svg" alt="Fishbone analysis of potential causes of time-consuming HOA dues collection"></div>
+      </section>
+      <section data-image="fishbone-accounts-map.svg">
+        <h2>Figure 4. Fishbone — Difficulty Locating Homes and Lots</h2>
+        <a class="source-link" href="./fishbone-accounts-map.svg">Open SVG source</a>
+        <div class="diagram"><img src="./fishbone-accounts-map.svg" alt="Fishbone analysis of potential causes of difficulty locating resident homes and lots"></div>
+      </section>
+      <section data-image="fishbone-concerns.svg">
+        <h2>Figure 5. Fishbone — Homeowners Not Receiving Timely Notices</h2>
+        <a class="source-link" href="./fishbone-concerns.svg">Open SVG source</a>
+        <div class="diagram"><img src="./fishbone-concerns.svg" alt="Fishbone analysis of potential causes of important notices not reaching homeowners on time"></div>
+      </section>
+      <section data-image="dfd-level-0.svg">
+        <div class="diagram"><img src="./dfd-level-0.svg" alt="DFD Level 0 context diagram showing residents, staff, administrators, WEVOne, PayMongo test checkout, SMTP email, and browser push service"></div>
+        <p class="diagram-caption">Figure 7. DFD Level 0</p>
+        <a class="source-link" href="./dfd-level-0.svg">Open SVG source</a>
+      </section>
+      <section data-image="dfd-level-1.svg">
+        <div class="diagram"><img src="./dfd-level-1.svg" alt="DFD Level 1 breaking WEVOne into account approval, dues and payments, announcements, concerns, maps, and reports with their data stores"></div>
+        <p class="diagram-caption">Figure 8. DFD Level 1</p>
+        <a class="source-link" href="./dfd-level-1.svg">Open SVG source</a>
+      </section>
+      <section data-image="dfd-level-2.svg">
+        <div class="diagram"><img src="./dfd-level-2.svg" alt="DFD Level 2 decomposing dues and payments into rate setup, bill generation, bill history, online checkout, cash recording, and receipts"></div>
+        <p class="diagram-caption">Figure 9. DFD Level 2 — Dues and Payments</p>
+        <a class="source-link" href="./dfd-level-2.svg">Open SVG source</a>
+      </section>
+      <section data-diagram="use-cases.mmd">
+        <h2>Figure 10. Use Case Diagram</h2>
+        <a class="source-link" href="./use-cases.mmd">Open Mermaid source</a>
+        <div class="diagram" aria-live="polite"></div>
+      </section>
+      <section data-diagram="class-diagram.mmd">
+        <h2>Figure 11. Class Diagram</h2>
+        <a class="source-link" href="./class-diagram.mmd">Open Mermaid source</a>
+        <div class="diagram" aria-live="polite"></div>
+      </section>
+      <section data-image="resident-staff-admin-activity.svg">
+        <h2>Figure 12. WEVOne Multi-module Activity Diagram</h2>
+        <a class="source-link" href="./resident-staff-admin-activity.svg">Open SVG source</a>
+        <div class="diagram"><img src="./resident-staff-admin-activity.svg" alt="Swimlane activity diagram of WEVOne account approval, dues and payments, announcements, concerns, home mapping, and administrator reporting"></div>
+      </section>
+    </main>
+    <script type="module">
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'base',
+        themeVariables: {
+          background: 'transparent',
+          primaryColor: '#fff',
+          primaryTextColor: '#111',
+          primaryBorderColor: '#111',
+          secondaryColor: '#fff',
+          secondaryTextColor: '#111',
+          secondaryBorderColor: '#111',
+          tertiaryColor: '#fff',
+          tertiaryTextColor: '#111',
+          tertiaryBorderColor: '#111',
+          lineColor: '#111',
+          textColor: '#111',
+          mainBkg: '#fff',
+          nodeBorder: '#111',
+          clusterBkg: '#fff',
+          clusterBorder: '#111',
+          edgeLabelBackground: '#fff',
+          actorBkg: '#fff',
+          actorBorder: '#111',
+          actorTextColor: '#111',
+          actorLineColor: '#111',
+          signalColor: '#111',
+          signalTextColor: '#111',
+          labelBoxBkgColor: '#fff',
+          labelBoxBorderColor: '#111',
+          labelTextColor: '#111',
+          classText: '#111',
+          titleColor: '#111',
+          sectionBkgColor: '#fff',
+          altSectionBkgColor: '#fff',
+          taskBkgColor: '#fff',
+          taskBorderColor: '#111',
+          activeTaskBkgColor: '#fff',
+          activeTaskBorderColor: '#111',
+          gridColor: '#111',
+          todayLineColor: '#111',
+        },
+      })
+
+      for (const section of document.querySelectorAll('[data-diagram]')) {
+        const sourceName = section.getAttribute('data-diagram')
+        const target = section.querySelector('.diagram')
+        try {
+          const response = await fetch(`./${sourceName}`)
+          if (!response.ok) throw new Error(`Could not load ${sourceName} (${response.status}).`)
+          const source = await response.text()
+          const rendered = await mermaid.render(`diagram-${sourceName.replaceAll('.', '-')}`, source)
+          target.innerHTML = rendered.svg
+        } catch (error) {
+          target.innerHTML = `<p class="error">${error instanceof Error ? error.message : 'Diagram rendering failed.'}</p>`
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+.concern-page {
+  max-width: 860px;
+}
+
+.concern-panel {
+  border: 1px solid #e8ece7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(34 51 39 / 4%);
+}
+
+.concern-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  border: 1px solid #cfe4d3;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  color: #2f6b4f;
+  background: #f0f8f1;
+  font-size: 0.82rem;
+}
+
+.concern-feedback.is-error {
+  border-color: #efd6d2;
+  color: #8e3f3d;
+  background: #fff7f5;
+}
+
+.concern-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.3rem;
+}
+
+.concern-form label,
+.concern-status-field {
+  display: grid;
+  gap: 0.45rem;
+  color: #48554a;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.concern-form input,
+.concern-form textarea,
+.concern-status-field select {
+  width: 100%;
+  border: 1px solid #dfe6de;
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  color: #354139;
+  background: #fff;
+  font-size: 0.85rem;
+}
+
+.concern-form textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.concern-form .button {
+  justify-self: start;
+}
+
+.concern-list-section {
+  margin-top: 2rem;
+}
+
+.concern-list-heading,
+.concern-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.concern-list-heading {
+  margin-bottom: 0.9rem;
+}
+
+.concern-list-heading h2 {
+  margin: 0;
+  color: #26382c;
+  font-size: 1.2rem;
+}
+
+.concern-overline {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #839087;
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.concern-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.concern-card {
+  padding: 1.2rem;
+}
+
+.concern-card-heading h3 {
+  margin: 0.5rem 0 0;
+  color: #26382c;
+  font-size: 1rem;
+}
+
+.concern-card-heading time {
+  color: #778078;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.concern-status {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  color: #745a20;
+  background: #fff5d9;
+  font-size: 0.67rem;
+  font-weight: 700;
+}
+
+.concern-status.status-in_progress {
+  color: #596a9a;
+  background: #eef1fa;
+}
+
+.concern-status.status-resolved {
+  color: #2f6b4f;
+  background: #e8f3ec;
+}
+
+.concern-author,
+.concern-message {
+  margin: 0.8rem 0 0;
+  color: #657168;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.concern-message {
+  white-space: pre-wrap;
+}
+
+.concern-status-field {
+  max-width: 220px;
+  margin-top: 1rem;
+}
+
+.concern-empty {
+  display: flex;
+  min-height: 110px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: #778078;
+  font-size: 0.82rem;
+}
+
+.concern-empty p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .concern-list-heading,
+  .concern-card-heading {
+    align-items: flex-start;
+  }
+
+  .concern-card-heading {
+    flex-direction: column;
+  }
+}

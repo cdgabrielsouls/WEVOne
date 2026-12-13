@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1500" role="img" aria-labelledby="desc">
+  <desc id="desc">Level 0 context data flow diagram for WEVOne, showing residents, HOA staff, administrators, payment processing, email, and push-notification exchanges.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#c8c8c8"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="2400" height="1500" fill="#fff"/>
+  <rect width="2400" height="1500" fill="url(#dots)"/>
+  <g fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M410 310 H780"/>
+    <path d="M780 360 H410"/>
+    <path d="M410 700 H780"/>
+    <path d="M780 750 H410"/>
+    <path d="M410 1090 H780"/>
+    <path d="M780 1140 H410"/>
+    <path d="M410 1300 H780"/>
+    <path d="M780 1360 H410"/>
+    <path d="M1420 310 H1790"/>
+    <path d="M1790 360 H1420"/>
+    <path d="M1420 700 H1790"/>
+    <path d="M1420 1090 H1790"/>
+  </g>
+  <g fill="#fff" stroke="#111" stroke-width="2.5">
+    <rect x="60" y="240" width="350" height="140" rx="3"/>
+    <rect x="60" y="630" width="350" height="140" rx="3"/>
+    <rect x="60" y="1020" width="350" height="140" rx="3"/>
+    <rect x="60" y="1240" width="350" height="140" rx="3"/>
+    <rect x="780" y="220" width="640" height="1205" rx="18"/>
+    <rect x="1790" y="240" width="450" height="140" rx="3"/>
+    <rect x="1790" y="630" width="450" height="140" rx="3"/>
+    <rect x="1790" y="1020" width="450" height="140" rx="3"/>
+    <rect x="435" y="284" width="320" height="44" rx="4"/>
+    <rect x="435" y="344" width="320" height="44" rx="4"/>
+    <rect x="435" y="674" width="320" height="44" rx="4"/>
+    <rect x="435" y="734" width="320" height="44" rx="4"/>
+    <rect x="435" y="1064" width="320" height="44" rx="4"/>
+    <rect x="435" y="1124" width="320" height="44" rx="4"/>
+    <rect x="435" y="1284" width="320" height="44" rx="4"/>
+    <rect x="435" y="1344" width="320" height="44" rx="4"/>
+    <rect x="1455" y="284" width="320" height="44" rx="4"/>
+    <rect x="1455" y="344" width="320" height="44" rx="4"/>
+    <rect x="1455" y="674" width="320" height="52" rx="4"/>
+    <rect x="1455" y="1064" width="320" height="52" rx="4"/>
+  </g>
+  <g fill="#111" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="235" y="320" font-size="25" font-weight="700">Resident</text>
+    <text x="235" y="710" font-size="25" font-weight="700">HOA Staff</text>
+    <text x="235" y="1100" font-size="25" font-weight="700">Administrator</text>
+    <text x="235" y="1320" font-size="23" font-weight="700">Public Visitor</text>
+    <text x="1100" y="612" font-size="25" font-weight="700">0</text>
+    <text x="1100" y="668" font-size="34" font-weight="700">WEVOne Community Portal</text>
+    <text x="1100" y="716" font-size="21">Resident accounts, dues and payments, announcements,</text>
+    <text x="1100" y="750" font-size="21">concerns, household maps and administrative reports</text>
+    <text x="2015" y="320" font-size="24" font-weight="700">PayMongo Checkout</text>
+    <text x="2015" y="710" font-size="24" font-weight="700">Email Service (SMTP)</text>
+    <text x="2015" y="1100" font-size="24" font-weight="700">Browser Push Service</text>
+    <text x="595" y="312" font-size="16">Signup, bills, payments, concerns</text>
+    <text x="595" y="372" font-size="16">Account status, bills, receipts, notices</text>
+    <text x="595" y="702" font-size="16">Cash records, concern updates, map queries</text>
+    <text x="595" y="762" font-size="16">Outstanding dues, receipts, concerns, map data</text>
+    <text x="595" y="1092" font-size="16">Approvals, dues setup, notices, map pins</text>
+    <text x="595" y="1152" font-size="16">Applications, dashboards, reports, audit activity</text>
+    <text x="595" y="1312" font-size="16">Public announcements and map requests</text>
+    <text x="595" y="1372" font-size="16">Public notices and house-number map</text>
+    <text x="1615" y="312" font-size="16">Checkout session request</text>
+    <text x="1615" y="372" font-size="16">Payment result or webhook</text>
+    <text x="1615" y="702" font-size="16">Verification and decision emails</text>
+    <text x="1615" y="1092" font-size="16">Announcement and due-date payloads</text>
+  </g>
+</svg>

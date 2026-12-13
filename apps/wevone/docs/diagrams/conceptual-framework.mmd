@@ -1,0 +1,38 @@
+flowchart LR
+  subgraph input["INPUT"]
+    signup["Resident signup, verified email and optional proof"]
+    households["Approved accounts and household records"]
+    dues["Monthly association-dues rate and billing cycle"]
+    activity["Payments, concerns and community notices"]
+  end
+
+  subgraph process["WEVOne PROCESS"]
+    accounts["Verify email; review and approve applications"]
+    billing["Generate monthly dues; record online or cash payments"]
+    notices["Publish announcements and deliver reminders"]
+    operations["Track concerns, map households and audit activity"]
+  end
+
+  subgraph output["SYSTEM OUTPUT"]
+    access["Approved resident accounts and household portal"]
+    finance["Bill status, payment history and receipts"]
+    updates["Announcements, in-app notices and optional push"]
+    oversight["Concern status, household map and admin reports"]
+  end
+
+  evaluation["EVALUATION<br/>Review account decisions, dues and receipts,<br/>notification delivery, concern handling<br/>and recorded system activity"]
+
+  signup --> accounts
+  households --> operations
+  dues --> billing
+  activity --> notices
+  activity --> operations
+  accounts --> access
+  billing --> finance
+  notices --> updates
+  operations --> oversight
+  access --> evaluation
+  finance --> evaluation
+  updates --> evaluation
+  oversight --> evaluation
+  evaluation -->|"Review findings and improve operations"| process

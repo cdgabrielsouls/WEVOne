@@ -1,0 +1,135 @@
+classDiagram
+  class User {
+    +String id
+    +Role role
+    +String fullName
+    +String email
+    +String phone
+    +Boolean isActive
+    +Boolean mustChangePassword
+    +DateTime createdAt
+  }
+  class Household {
+    +String id
+    +String houseNumber
+    +String block
+    +String lot
+    +DateTime createdAt
+  }
+  class EmailVerification {
+    +String email
+    +String codeHash
+    +DateTime expiresAt
+    +Integer attempts
+    +DateTime verifiedAt
+    +String registrationTokenHash
+    +DateTime registrationTokenExpiresAt
+    +DateTime consumedAt
+  }
+  class ResidentApplication {
+    +String id
+    +String email
+    +String fullName
+    +String phone
+    +String houseNumber
+    +ResidentApplicationStatus status
+    +DateTime createdAt
+    +DateTime reviewedAt
+  }
+  class ResidentApplicationProof {
+    +String id
+    +String fileName
+    +String mimeType
+    +Bytes data
+    +DateTime createdAt
+  }
+  class BillItemType {
+    +String id
+    +String name
+    +Integer defaultAmountCentavos
+  }
+  class Bill {
+    +String id
+    +String billingMonth
+    +DateTime dueDate
+    +Integer totalCentavos
+    +BillStatus status
+    +DateTime createdAt
+  }
+  class BillLine {
+    +String id
+    +String description
+    +Float quantity
+    +Integer unitPriceCentavos
+    +Integer amountCentavos
+  }
+  class Payment {
+    +String id
+    +Integer amountCentavos
+    +PaymentMethod method
+    +String provider
+    +String providerReference
+    +String checkoutUrl
+    +String receiptNumber
+    +PaymentStatus status
+    +DateTime paidAt
+    +DateTime createdAt
+  }
+  class Announcement {
+    +String id
+    +String slug
+    +String title
+    +String body
+    +AnnouncementCategory category
+    +Boolean isPinned
+    +DateTime createdAt
+  }
+  class Notification {
+    +String id
+    +String type
+    +String title
+    +String message
+    +Boolean isRead
+    +DateTime createdAt
+  }
+  class PushSubscription {
+    +String id
+    +String endpoint
+    +String keys
+    +DateTime createdAt
+  }
+  class Concern {
+    +String id
+    +String subject
+    +String message
+    +ConcernStatus status
+    +DateTime createdAt
+    +DateTime updatedAt
+  }
+  class MapMarker {
+    +String id
+    +String label
+    +Float latitude
+    +Float longitude
+  }
+  class AuditLog {
+    +String id
+    +String action
+    +String entity
+    +String entityId
+    +DateTime createdAt
+  }
+
+  User "0..1" --> "0..1" Household : household
+  Household "1" --> "0..*" Bill : bills
+  Bill "1" *-- "0..*" BillLine : lines
+  BillItemType "1" --> "0..*" BillLine : item type
+  Bill "1" --> "0..*" Payment : payments
+  User "0..1" --> "0..*" Payment : records cash
+  ResidentApplication "1" *-- "0..*" ResidentApplicationProof : optional proofs
+  User "1" --> "0..*" Announcement : publishes
+  User "1" --> "0..*" Notification : receives
+  User "1" --> "0..*" PushSubscription : subscribes
+  User "1" --> "0..*" Concern : submits
+  Household "1" --> "0..1" MapMarker : map pin
+  User "0..1" --> "0..*" AuditLog : actor

@@ -1,0 +1,228 @@
+.announcement-page {
+  padding-bottom: 5rem;
+}
+
+.announcement-panel,
+.announcement-card,
+.notification-card,
+.manager-card {
+  border: 1px solid #e8ece7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(34 51 39 / 4%);
+}
+
+.announcement-list,
+.notification-list,
+.announcement-manager-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.announcement-card {
+  padding: 1.25rem;
+}
+
+.announcement-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.announcement-category,
+.announcement-pinned,
+.notification-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.62rem;
+  color: #2f6b4f;
+  background: #e8f3ec;
+  font-size: 0.68rem;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.announcement-pinned {
+  color: #7a5c45;
+  background: #f4eee8;
+}
+
+.announcement-card h2,
+.notification-card h2,
+.manager-card h2 {
+  margin: 0 0 0.5rem;
+  color: #26382c;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.announcement-card p,
+.notification-card p,
+.manager-card p {
+  margin: 0 0 0.75rem;
+  color: #69756d;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.announcement-card time,
+.notification-card time {
+  color: #879087;
+  font-size: 0.76rem;
+}
+
+.announcement-loading,
+.announcement-empty {
+  display: flex;
+  min-height: 110px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: #748078;
+  text-align: center;
+}
+
+.announcement-loading svg {
+  animation: announcement-spin 1.1s linear infinite;
+}
+
+.announcement-empty {
+  flex-direction: column;
+}
+
+.announcement-empty p {
+  margin: 0;
+}
+
+.announcement-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  border: 1px solid #dfece2;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  color: #2f6b4f;
+  background: #f3faf4;
+  font-size: 0.85rem;
+}
+
+.announcement-feedback.is-error {
+  border-color: #f0d8d5;
+  color: #933f37;
+  background: #fff7f6;
+}
+
+.announcement-mark-all {
+  margin: 0 0 0.9rem;
+  margin-left: auto;
+}
+
+.notification-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+}
+
+.notification-card.is-unread {
+  border-left: 4px solid #2f6b4f;
+}
+
+.notification-card .notification-type {
+  margin-bottom: 0.55rem;
+  background: #f2f5f1;
+  color: #667268;
+}
+
+.announcement-manager-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.announcement-form {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.2rem;
+}
+
+.announcement-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: #57645b;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.announcement-form input,
+.announcement-form select,
+.announcement-form textarea {
+  width: 100%;
+  border: 1px solid #dfe5df;
+  border-radius: 10px;
+  padding: 0.65rem 0.7rem;
+  color: #29392f;
+  background: #fff;
+  font: inherit;
+}
+
+.announcement-form input,
+.announcement-form select {
+  min-height: 44px;
+}
+
+.announcement-form textarea {
+  resize: vertical;
+}
+
+.announcement-form input:focus,
+.announcement-form select:focus,
+.announcement-form textarea:focus {
+  outline: 3px solid rgb(47 107 79 / 18%);
+  border-color: var(--color-primary);
+}
+
+.announcement-pin-field {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+}
+
+.announcement-pin-field input {
+  width: 18px;
+  min-height: 18px;
+}
+
+.manager-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.manager-delete {
+  color: #933f37;
+}
+
+@keyframes announcement-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+  .announcement-manager-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-card,
+  .manager-card {
+    grid-template-columns: 1fr;
+  }
+}

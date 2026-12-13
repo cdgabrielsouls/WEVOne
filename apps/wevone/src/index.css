@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
+  color: #16261f;
+  background: #f5f8f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --color-primary: #368c17;
+  --color-primary-hover: #2d7414;
+  --color-primary-tint: #edf5e9;
+  --color-accent-blue: #2f67a1;
+  --color-accent-blue-tint: #e9f1fb;
+  --color-accent-coral: #b83c30;
+  --color-accent-coral-tint: #fff0ed;
+  --color-brown: #765033;
+  --color-brown-tint: #f4eee6;
+  --color-ink: #16261f;
+  --color-muted: #6b7280;
+  --color-surface: #f5f8f6;
+  --color-border: #e5ece7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f8f6;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #8bb99c;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #e8f3ec;
+  color: #214f39;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

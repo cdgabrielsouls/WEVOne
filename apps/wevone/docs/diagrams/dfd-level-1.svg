@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2800 1850" role="img" aria-labelledby="desc">
+  <desc id="desc">Level 1 data flow diagram for WEVOne account approval, association dues and payments, announcements and reminders, concerns, maps, and administrative reporting.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#c8c8c8"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="2800" height="1850" fill="#fff"/>
+  <rect width="2800" height="1850" fill="url(#dots)"/>
+  <g fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#arrow)">
+    <path d="M330 135 H780"/>
+    <path d="M780 165 H330"/>
+    <path d="M640 215 H780"/>
+    <path d="M780 250 H640"/>
+    <path d="M1380 155 H1690"/>
+    <path d="M1690 205 H1380"/>
+
+    <path d="M330 425 H780"/>
+    <path d="M780 455 H330"/>
+    <path d="M640 505 H780"/>
+    <path d="M780 540 H640"/>
+    <path d="M1380 445 H1690"/>
+    <path d="M1690 505 H1380"/>
+
+    <path d="M330 715 H780"/>
+    <path d="M780 745 H330"/>
+    <path d="M640 795 H780"/>
+    <path d="M780 830 H640"/>
+    <path d="M1380 735 H1690"/>
+    <path d="M1690 790 H1380"/>
+    <path d="M1690 835 H1380"/>
+
+    <path d="M330 1005 H780"/>
+    <path d="M780 1035 H330"/>
+    <path d="M640 1085 H780"/>
+    <path d="M780 1120 H640"/>
+    <path d="M1380 1035 H1690"/>
+    <path d="M1690 1070 H1380"/>
+    <path d="M1380 1140 H2230"/>
+
+    <path d="M330 1295 H780"/>
+    <path d="M780 1325 H330"/>
+    <path d="M640 1375 H780"/>
+    <path d="M780 1410 H640"/>
+    <path d="M1380 1325 H1690"/>
+    <path d="M1690 1380 H1380"/>
+
+    <path d="M330 1585 H780"/>
+    <path d="M780 1620 H330"/>
+    <path d="M1690 1550 H1380"/>
+    <path d="M1690 1600 H1380"/>
+    <path d="M1690 1650 H1380"/>
+    <path d="M1690 1700 H1380"/>
+  </g>
+  <g fill="#fff" stroke="#111" stroke-width="2.2">
+    <rect x="50" y="95" width="280" height="80" rx="3"/>
+    <rect x="360" y="185" width="280" height="80" rx="3"/>
+    <rect x="780" y="105" width="600" height="170" rx="18"/>
+    <path d="M1690 120 H2160 M1690 220 H2160 M1690 120 V220 M1760 120 V220"/>
+
+    <rect x="50" y="385" width="280" height="80" rx="3"/>
+    <rect x="360" y="475" width="280" height="80" rx="3"/>
+    <rect x="780" y="395" width="600" height="170" rx="18"/>
+    <path d="M1690 410 H2160 M1690 510 H2160 M1690 410 V510 M1760 410 V510"/>
+
+    <rect x="50" y="675" width="280" height="80" rx="3"/>
+    <rect x="360" y="765" width="280" height="80" rx="3"/>
+    <rect x="780" y="685" width="600" height="170" rx="18"/>
+    <path d="M1690 700 H2160 M1690 800 H2160 M1690 700 V800 M1760 700 V800"/>
+    <path d="M1690 805 H2160 M1690 855 H2160 M1690 805 V855 M1760 805 V855"/>
+
+    <rect x="50" y="965" width="280" height="80" rx="3"/>
+    <rect x="360" y="1055" width="280" height="80" rx="3"/>
+    <rect x="780" y="975" width="600" height="170" rx="18"/>
+    <path d="M1690 990 H2160 M1690 1090 H2160 M1690 990 V1090 M1760 990 V1090"/>
+    <path d="M2230 1070 H2700 M2230 1170 H2700 M2230 1070 V1170 M2300 1070 V1170"/>
+
+    <rect x="50" y="1255" width="280" height="80" rx="3"/>
+    <rect x="360" y="1345" width="280" height="80" rx="3"/>
+    <rect x="780" y="1265" width="600" height="170" rx="18"/>
+    <path d="M1690 1280 H2160 M1690 1380 H2160 M1690 1280 V1380 M1760 1280 V1380"/>
+
+    <rect x="50" y="1545" width="280" height="80" rx="3"/>
+    <rect x="780" y="1545" width="600" height="190" rx="18"/>
+    <path d="M1690 1515 H2160 M1690 1565 H2160 M1690 1515 V1565 M1760 1515 V1565"/>
+    <path d="M1690 1580 H2160 M1690 1630 H2160 M1690 1580 V1630 M1760 1580 V1630"/>
+    <path d="M1690 1645 H2160 M1690 1695 H2160 M1690 1645 V1695 M1760 1645 V1695"/>
+    <path d="M1690 1710 H2160 M1690 1760 H2160 M1690 1710 V1760 M1760 1710 V1760"/>
+  </g>
+  <g fill="#111" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="190" y="144" font-size="21" font-weight="700">Resident</text>
+    <text x="500" y="234" font-size="20" font-weight="700">Administrator</text>
+    <text x="1080" y="151" font-size="20" font-weight="700">1.0</text>
+    <text x="1080" y="187" font-size="23" font-weight="700">Manage Accounts &amp; Applications</text>
+    <text x="1080" y="220" font-size="17">Verify email; submit, review and decide applications</text>
+    <text x="1725" y="149" font-size="17" font-weight="700">D1</text>
+    <text x="1960" y="144" font-size="17">Verification, applications,</text>
+    <text x="1960" y="190" font-size="17">resident accounts, households</text>
+    <text x="555" y="123" font-size="14">Profile and optional proofs</text>
+    <text x="555" y="153" font-size="14">Application status / account</text>
+    <text x="710" y="203" font-size="14">Approve or reject</text>
+    <text x="710" y="248" font-size="14">Pending applications / proofs</text>
+    <text x="1535" y="150" font-size="14">Save application / decision</text>
+    <text x="1535" y="200" font-size="14">Read account and verification data</text>
+
+    <text x="190" y="434" font-size="21" font-weight="700">Resident</text>
+    <text x="500" y="524" font-size="19" font-weight="700">HOA Staff / Admin</text>
+    <text x="1080" y="441" font-size="20" font-weight="700">2.0</text>
+    <text x="1080" y="477" font-size="23" font-weight="700">Manage Association Dues &amp; Payments</text>
+    <text x="1080" y="510" font-size="17">Generate bills, record cash, process online checkout</text>
+    <text x="1725" y="439" font-size="17" font-weight="700">D2</text>
+    <text x="1960" y="434" font-size="17">Dues rates, bills, payments</text>
+    <text x="1960" y="480" font-size="17">and receipt records</text>
+    <text x="555" y="413" font-size="14">Bill view / online payment</text>
+    <text x="555" y="443" font-size="14">Bill status / receipt</text>
+    <text x="710" y="493" font-size="14">Dues setup / cash payment</text>
+    <text x="710" y="538" font-size="14">Collection status / receipt</text>
+    <text x="1535" y="440" font-size="14">Rates, bills and payments</text>
+    <text x="1535" y="500" font-size="14">Balances and payment history</text>
+
+    <text x="190" y="724" font-size="21" font-weight="700">Administrator</text>
+    <text x="500" y="814" font-size="18" font-weight="700">Resident / Public Visitor</text>
+    <text x="1080" y="731" font-size="20" font-weight="700">3.0</text>
+    <text x="1080" y="767" font-size="23" font-weight="700">Publish Announcements &amp; Notifications</text>
+    <text x="1080" y="800" font-size="17">Create in-app notices and due-date reminders</text>
+    <text x="1725" y="739" font-size="17" font-weight="700">D3</text>
+    <text x="1960" y="734" font-size="17">Announcements, notifications</text>
+    <text x="1960" y="780" font-size="17">and push subscriptions</text>
+    <text x="1720" y="827" font-size="15" font-weight="700">D2</text>
+    <text x="1940" y="827" font-size="15">Unpaid bills / due dates</text>
+    <text x="555" y="703" font-size="14">Announcement content</text>
+    <text x="555" y="733" font-size="14">Publish result</text>
+    <text x="710" y="783" font-size="14">Read notices</text>
+    <text x="710" y="828" font-size="14">Public notices / resident reminders</text>
+    <text x="1535" y="730" font-size="14">Save notices / subscriptions</text>
+    <text x="1535" y="785" font-size="14">Read notification history</text>
+    <text x="1535" y="850" font-size="14">Unpaid bills and due dates</text>
+
+    <text x="190" y="1014" font-size="21" font-weight="700">Resident</text>
+    <text x="500" y="1104" font-size="19" font-weight="700">HOA Staff / Admin</text>
+    <text x="1080" y="1021" font-size="20" font-weight="700">4.0</text>
+    <text x="1080" y="1057" font-size="23" font-weight="700">Handle Resident Concerns</text>
+    <text x="1080" y="1090" font-size="17">Submit privately, review and update concern status</text>
+    <text x="1725" y="1019" font-size="17" font-weight="700">D4</text>
+    <text x="1960" y="1014" font-size="17">Concern messages</text>
+    <text x="1960" y="1060" font-size="17">and status history</text>
+    <text x="2265" y="1099" font-size="17" font-weight="700">D3</text>
+    <text x="2500" y="1095" font-size="16">Staff concern</text>
+    <text x="2500" y="1138" font-size="16">notifications</text>
+    <text x="555" y="993" font-size="14">Private concern / status query</text>
+    <text x="555" y="1023" font-size="14">Concern status</text>
+    <text x="710" y="1083" font-size="14">Review / status update</text>
+    <text x="710" y="1128" font-size="14">Concern queue / alerts</text>
+    <text x="1535" y="1030" font-size="14">Save concern / status</text>
+    <text x="1535" y="1065" font-size="14">Open concern queue</text>
+    <text x="1805" y="1133" font-size="14">Alert active HOA users</text>
+
+    <text x="190" y="1304" font-size="17" font-weight="700">Resident / Staff / Visitor</text>
+    <text x="500" y="1394" font-size="20" font-weight="700">Administrator</text>
+    <text x="1080" y="1311" font-size="20" font-weight="700">5.0</text>
+    <text x="1080" y="1347" font-size="23" font-weight="700">Manage Household Map</text>
+    <text x="1080" y="1380" font-size="17">View home locations; maintain resident-linked pins</text>
+    <text x="1725" y="1309" font-size="17" font-weight="700">D5</text>
+    <text x="1960" y="1304" font-size="17">Map pins linked to</text>
+    <text x="1960" y="1350" font-size="17">households</text>
+    <text x="555" y="1283" font-size="14">Map search / marker request</text>
+    <text x="555" y="1313" font-size="14">Public / authorized map markers</text>
+    <text x="710" y="1363" font-size="14">Create / move / remove pin</text>
+    <text x="710" y="1408" font-size="14">Household and marker details</text>
+    <text x="1535" y="1320" font-size="14">Save marker changes</text>
+    <text x="1535" y="1380" font-size="14">Read marker coordinates</text>
+
+    <text x="190" y="1594" font-size="21" font-weight="700">Administrator</text>
+    <text x="1080" y="1581" font-size="20" font-weight="700">6.0</text>
+    <text x="1080" y="1617" font-size="23" font-weight="700">Build Dashboard &amp; Reports</text>
+    <text x="1080" y="1650" font-size="17">Summarize collections, accounts, concerns and activity</text>
+    <text x="1725" y="1549" font-size="14" font-weight="700">D1</text>
+    <text x="1960" y="1549" font-size="14">Resident accounts</text>
+    <text x="1725" y="1599" font-size="14" font-weight="700">D2</text>
+    <text x="1960" y="1599" font-size="14">Bills and payments</text>
+    <text x="1725" y="1649" font-size="14" font-weight="700">D4</text>
+    <text x="1960" y="1649" font-size="14">Concerns</text>
+    <text x="1725" y="1714" font-size="14" font-weight="700">D6</text>
+    <text x="1960" y="1714" font-size="14">Audit logs</text>
+    <text x="555" y="1573" font-size="14">Dashboard / report request</text>
+    <text x="555" y="1608" font-size="14">Collections and operations reports</text>
+    <text x="1535" y="1560" font-size="14">Read reporting data</text>
+    <text x="1535" y="1610" font-size="14">Read collection records</text>
+    <text x="1535" y="1660" font-size="14">Read concern records</text>
+    <text x="1535" y="1710" font-size="14">Read activity records</text>
+    <text x="1400" y="1763" font-size="14">Repeated data-store symbols refer to the same underlying records.</text>
+  </g>
+</svg>

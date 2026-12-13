@@ -1,0 +1,279 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+  RESIDENT
+}
+
+enum BillStatus {
+  UNPAID
+  PENDING
+  PAID
+  OVERDUE
+}
+
+enum PaymentMethod {
+  GCASH
+  MAYA
+  CARD
+  QRPH
+  CASH
+  OTHER
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+enum AnnouncementCategory {
+  GENERAL
+  MAINTENANCE
+  EVENT
+  PAYMENT_REMINDER
+  EMERGENCY
+}
+
+enum ResidentApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ConcernStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+model User {
+  id                 String             @id @default(cuid())
+  role               Role               @default(RESIDENT)
+  fullName           String
+  email              String?            @unique
+  phone              String?            @unique
+  passwordHash       String
+  isActive           Boolean            @default(true)
+  mustChangePassword Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  household          Household?
+  activationCode     ActivationCode?
+  recordedPayments   Payment[]          @relation("RecordedPayments")
+  announcements      Announcement[]
+  notifications      Notification[]
+  pushSubscriptions  PushSubscription[]
+  auditLogs          AuditLog[]
+  concerns           Concern[]
+}
+
+model Household {
+  id          String         @id @default(cuid())
+  block       String?
+  lot         String?
+  houseNumber String         @unique
+  residentId  String?        @unique
+  resident    User?          @relation(fields: [residentId], references: [id], onDelete: SetNull)
+  bills       Bill[]
+  readings    WaterReading[]
+  mapMarker   MapMarker?
+  createdAt   DateTime       @default(now())
+}
+
+model EmailVerification {
+  id                         String    @id @default(cuid())
+  email                      String    @unique
+  codeHash                   String
+  expiresAt                  DateTime
+  attempts                   Int       @default(0)
+  sentAt                     DateTime  @default(now())
+  verifiedAt                 DateTime?
+  registrationTokenHash      String?   @unique
+  registrationTokenExpiresAt DateTime?
+  consumedAt                 DateTime?
+}
+
+model ResidentApplication {
+  id                  String                    @id @default(cuid())
+  email               String
+  pendingEmail        String?                   @unique
+  fullName            String
+  phone               String?
+  houseNumber         String
+  reservedHouseNumber String?                   @unique
+  passwordHash        String?
+  status              ResidentApplicationStatus @default(PENDING)
+  createdAt           DateTime                  @default(now())
+  reviewedAt          DateTime?
+  reviewedById        String?
+  proofs              ResidentApplicationProof[]
+
+  @@index([status, createdAt])
+}
+
+model ResidentApplicationProof {
+  id            String             @id @default(cuid())
+  applicationId String
+  fileName      String
+  mimeType      String
+  data          Bytes
+  createdAt     DateTime           @default(now())
+  application   ResidentApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+}
+
+model ActivationCode {
+  id        String    @id @default(cuid())
+  userId    String    @unique
+  codeHash  String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model BillItemType {
+  id                    String     @id @default(cuid())
+  name                  String     @unique
+  defaultAmountCentavos Int
+  isMetered             Boolean    @default(false)
+  billLines             BillLine[]
+}
+
+model Bill {
+  id            String     @id @default(cuid())
+  householdId   String
+  billingMonth  String
+  dueDate       DateTime
+  totalCentavos Int
+  status        BillStatus @default(UNPAID)
+  createdAt     DateTime   @default(now())
+  household     Household  @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  lines         BillLine[]
+  payments      Payment[]
+
+  @@unique([householdId, billingMonth])
+  @@index([status, dueDate])
+}
+
+model BillLine {
+  id                String       @id @default(cuid())
+  billId            String
+  itemTypeId        String
+  description       String
+  quantity          Float        @default(1)
+  unitPriceCentavos Int
+  amountCentavos    Int
+  bill              Bill         @relation(fields: [billId], references: [id], onDelete: Cascade)
+  itemType          BillItemType @relation(fields: [itemTypeId], references: [id], onDelete: Restrict)
+}
+
+model WaterReading {
+  id              String    @id @default(cuid())
+  householdId     String
+  month           String
+  previousReading Float
+  currentReading  Float
+  consumption     Float
+  createdAt       DateTime  @default(now())
+  household       Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+
+  @@unique([householdId, month])
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  billId            String
+  amountCentavos    Int
+  method            PaymentMethod
+  provider          String?
+  providerReference String?       @unique
+  checkoutUrl       String?
+  receiptNumber     String?       @unique
+  status            PaymentStatus @default(PENDING)
+  paidAt            DateTime?
+  recordedById      String?
+  createdAt         DateTime      @default(now())
+  bill              Bill          @relation(fields: [billId], references: [id], onDelete: Cascade)
+  recordedBy        User?         @relation("RecordedPayments", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([billId, status])
+}
+
+model Announcement {
+  id          String               @id @default(cuid())
+  slug        String               @unique
+  title       String
+  body        String
+  category    AnnouncementCategory @default(GENERAL)
+  isPinned    Boolean              @default(false)
+  createdById String
+  createdAt   DateTime             @default(now())
+  createdBy   User                 @relation(fields: [createdById], references: [id], onDelete: Restrict)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, title])
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  keys      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Concern {
+  id        String        @id @default(cuid())
+  userId    String
+  subject   String
+  message   String
+  status    ConcernStatus @default(OPEN)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+}
+
+model MapMarker {
+  id          String    @id @default(cuid())
+  householdId String    @unique
+  label       String
+  latitude    Float
+  longitude   Float
+  household   Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId, createdAt])
+}

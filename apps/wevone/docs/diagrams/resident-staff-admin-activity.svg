@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1360" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 12. WEVOne resident, staff and administrator activity diagram</title>
+  <desc id="desc">Swimlane overview of account approval, monthly dues and payments, announcements and notifications, resident concerns, home mapping, and administrator reports.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#c8c8c8"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="2200" height="1360" fill="#fff"/>
+  <rect width="2200" height="1360" fill="url(#dots)"/>
+  <g transform="translate(0,-120)" fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="195" y="130" width="565" height="48" rx="4"/>
+    <rect x="775" y="130" width="565" height="48" rx="4"/>
+    <rect x="1355" y="130" width="820" height="48" rx="4"/>
+    <rect x="30" y="190" width="145" height="58" rx="4"/>
+    <rect x="30" y="405" width="145" height="58" rx="4"/>
+    <rect x="30" y="795" width="145" height="58" rx="4"/>
+    <rect x="30" y="930" width="145" height="58" rx="4"/>
+    <rect x="30" y="1125" width="145" height="58" rx="4"/>
+    <rect x="220" y="220" width="520" height="58" rx="5"/>
+    <rect x="800" y="220" width="515" height="58" rx="5"/>
+    <rect x="1380" y="220" width="770" height="58" rx="5"/>
+    <rect x="800" y="305" width="515" height="66" rx="5"/>
+    <rect x="220" y="305" width="520" height="58" rx="5"/>
+    <rect x="220" y="425" width="520" height="62" rx="5"/>
+    <rect x="800" y="425" width="515" height="62" rx="5"/>
+    <rect x="1380" y="425" width="770" height="62" rx="5"/>
+    <rect x="220" y="510" width="520" height="58" rx="5"/>
+    <rect x="800" y="510" width="515" height="58" rx="5"/>
+    <rect x="800" y="585" width="515" height="58" rx="5"/>
+    <rect x="220" y="585" width="520" height="58" rx="5"/>
+    <rect x="220" y="650" width="520" height="56" rx="5"/>
+    <rect x="800" y="650" width="515" height="56" rx="5"/>
+    <rect x="1380" y="650" width="770" height="56" rx="5"/>
+    <rect x="220" y="720" width="520" height="48" rx="5"/>
+    <rect x="220" y="815" width="520" height="58" rx="5"/>
+    <rect x="800" y="815" width="515" height="58" rx="5"/>
+    <rect x="1380" y="815" width="770" height="58" rx="5"/>
+    <rect x="220" y="955" width="520" height="58" rx="5"/>
+    <rect x="800" y="955" width="515" height="58" rx="5"/>
+    <rect x="1380" y="955" width="770" height="58" rx="5"/>
+    <rect x="800" y="1030" width="515" height="58" rx="5"/>
+    <rect x="220" y="1030" width="520" height="58" rx="5"/>
+    <rect x="220" y="1150" width="520" height="58" rx="5"/>
+    <rect x="800" y="1150" width="515" height="58" rx="5"/>
+    <rect x="1380" y="1150" width="770" height="58" rx="5"/>
+    <rect x="1380" y="1225" width="770" height="58" rx="5"/>
+    <rect x="1380" y="1310" width="770" height="58" rx="5"/>
+    <rect x="800" y="1310" width="515" height="58" rx="5"/>
+    <rect x="1380" y="1385" width="770" height="48" rx="5"/>
+  </g>
+  <g transform="translate(0,-120)" fill="none" stroke="#111" stroke-width="1.5">
+    <rect x="195" y="185" width="565" height="1260"/>
+    <rect x="775" y="185" width="565" height="1260"/>
+    <rect x="1355" y="185" width="820" height="1260"/>
+    <path d="M25 390 H2175 M25 780 H2175 M25 915 H2175 M25 1110 H2175" stroke-dasharray="5 5"/>
+  </g>
+  <g transform="translate(0,-120)" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M740 249 H800"/>
+    <path d="M1315 249 H1380"/>
+    <path d="M1765 278 V338 H1315"/>
+    <path d="M800 338 H740"/>
+    <path d="M1380 456 H1315"/>
+    <path d="M800 456 H740"/>
+    <path d="M740 539 H800"/>
+    <path d="M1057 568 V585"/>
+    <path d="M800 614 H740"/>
+    <path d="M740 678 H755 V730 H1380 V706"/>
+    <path d="M1380 678 H1315"/>
+    <path d="M800 678 H760 V744 H740"/>
+    <path d="M1380 844 H1315"/>
+    <path d="M800 844 H740"/>
+    <path d="M740 984 H800"/>
+    <path d="M1315 984 H1380"/>
+    <path d="M1380 1000 H1360 V1059 H1315"/>
+    <path d="M800 1059 H740"/>
+    <path d="M1380 1179 H1315"/>
+    <path d="M800 1179 H740"/>
+    <path d="M1315 1179 H1380 V1254"/>
+    <path d="M1380 1339 H1315"/>
+    <path d="M1315 1350 H1360 V1409 H1380"/>
+  </g>
+  <g transform="translate(0,-120)" fill="#111" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="477" y="160" font-size="19" font-weight="700">RESIDENT</text>
+    <text x="1057" y="160" font-size="19" font-weight="700">WEVONE SYSTEM</text>
+    <text x="1765" y="160" font-size="19" font-weight="700">HOA STAFF / ADMIN</text>
+    <text x="102" y="215" font-size="15" font-weight="700">ACCOUNT</text>
+    <text x="102" y="235" font-size="15" font-weight="700">APPROVAL</text>
+    <text x="102" y="430" font-size="15" font-weight="700">DUES &amp;</text>
+    <text x="102" y="450" font-size="15" font-weight="700">PAYMENTS</text>
+    <text x="102" y="820" font-size="15" font-weight="700">ANNOUNCEMENTS</text>
+    <text x="102" y="955" font-size="15" font-weight="700">CONCERNS</text>
+    <text x="102" y="1150" font-size="15" font-weight="700">MAP &amp;</text>
+    <text x="102" y="1170" font-size="15" font-weight="700">REPORTS</text>
+    <text x="480" y="245" font-size="16">Verify email and submit a resident application</text>
+    <text x="1057" y="245" font-size="16">Validate email and save the application as pending</text>
+    <text x="1765" y="245" font-size="16">ADMIN: Review application and approve or reject</text>
+    <text x="1057" y="330" font-size="15">Approve: create resident account and household</text>
+    <text x="1057" y="351" font-size="15">Reject: release reservation and email applicant</text>
+    <text x="480" y="330" font-size="16">Approved resident signs in to the dashboard</text>
+    <text x="480" y="450" font-size="16">View monthly dues and payment history</text>
+    <text x="1057" y="450" font-size="16">Generate bills and track balances and due dates</text>
+    <text x="1765" y="450" font-size="16">ADMIN: Set dues rate and generate monthly bills</text>
+    <text x="480" y="535" font-size="16">Select a bill and start online payment</text>
+    <text x="1057" y="532" font-size="15">Open configured PayMongo test or mock checkout</text>
+    <text x="1057" y="608" font-size="15">Record payment result; issue receipt on success</text>
+    <text x="480" y="608" font-size="16">Check payment status and view receipt</text>
+    <text x="480" y="674" font-size="15">Pay cash at the HOA office</text>
+    <text x="1057" y="674" font-size="15">Save cash payment, bill status and receipt</text>
+    <text x="1765" y="674" font-size="15">STAFF/ADMIN: Find household, record cash and issue receipt</text>
+    <text x="480" y="750" font-size="15">Receive or review receipt</text>
+    <text x="480" y="840" font-size="16">Read announcements and notifications</text>
+    <text x="1057" y="840" font-size="15">Store announcement; create in-app notice and optional push</text>
+    <text x="1765" y="840" font-size="16">ADMIN: Publish or manage announcements</text>
+    <text x="480" y="980" font-size="16">Submit a private concern</text>
+    <text x="1057" y="980" font-size="15">Save as OPEN; notify active staff and administrators</text>
+    <text x="1765" y="980" font-size="15">STAFF/ADMIN: Review concern and update its status</text>
+    <text x="1057" y="1055" font-size="15">Save OPEN, IN_PROGRESS or RESOLVED status and audit event</text>
+    <text x="480" y="1055" font-size="16">Check the latest concern status</text>
+    <text x="480" y="1175" font-size="16">View the home and lot map</text>
+    <text x="1057" y="1175" font-size="16">Store map pins and serve authorized map markers</text>
+    <text x="1765" y="1175" font-size="16">ADMIN: Manage pins linked to active resident households</text>
+    <text x="1765" y="1250" font-size="16">STAFF: Locate a home or lot on the map</text>
+    <text x="1765" y="1335" font-size="15">ADMIN: Open collection dashboard and operational reports</text>
+    <text x="1057" y="1335" font-size="15">Aggregate dues, resident accounts and audit activity</text>
+    <text x="1765" y="1405" font-size="15">Review collections; export payment and concern reports</text>
+  </g>
+</svg>

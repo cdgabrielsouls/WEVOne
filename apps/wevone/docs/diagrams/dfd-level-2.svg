@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2700 1500" role="img" aria-labelledby="desc">
+  <desc id="desc">Level 2 data flow diagram decomposing WEVOne process 2.0 for dues setup, bill generation, resident bill review, online checkout, cash recording, and receipts.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#c8c8c8"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="2700" height="1500" fill="#fff"/>
+  <rect width="2700" height="1500" fill="url(#dots)"/>
+  <g fill="none" stroke="#111" stroke-width="2.3" marker-end="url(#arrow)">
+    <path d="M330 145 H650"/>
+    <path d="M650 195 H330"/>
+    <path d="M1250 135 H1580"/>
+    <path d="M1580 195 H1250"/>
+    <path d="M1250 210 H1450 V300 H1580"/>
+
+    <path d="M330 435 H650"/>
+    <path d="M650 475 H330"/>
+    <path d="M1580 465 H1300"/>
+    <path d="M1850 515 H1830 V560 H1500 V500 H1300"/>
+    <path d="M975 540 V660"/>
+
+    <path d="M1300 680 H2360"/>
+    <path d="M2360 720 H1300"/>
+    <path d="M1300 780 H1580"/>
+    <path d="M1300 820 H1450 V900 H1850 V850"/>
+
+    <path d="M360 1080 H650"/>
+    <path d="M650 1130 H360"/>
+    <path d="M1580 1060 H1300"/>
+    <path d="M1300 1090 H1450 V1180 H1850 V1140"/>
+    <path d="M1300 1130 H1580"/>
+  </g>
+  <g fill="#fff" stroke="#111" stroke-width="2.3">
+    <rect x="50" y="95" width="280" height="100" rx="3"/>
+    <rect x="50" y="385" width="280" height="100" rx="3"/>
+    <rect x="50" y="1030" width="310" height="100" rx="3"/>
+
+    <rect x="650" y="75" width="600" height="150" rx="18"/>
+    <rect x="650" y="370" width="650" height="170" rx="18"/>
+    <rect x="650" y="650" width="650" height="190" rx="18"/>
+    <rect x="650" y="990" width="650" height="180" rx="18"/>
+
+    <path d="M1580 115 H2050 M1580 215 H2050 M1580 115 V215 M1650 115 V215"/>
+    <path d="M1580 270 H1810 M1580 370 H1810 M1580 270 V370 M1650 270 V370"/>
+    <path d="M1580 430 H1810 M1580 530 H1810 M1580 430 V530 M1650 430 V530"/>
+    <path d="M1850 430 H2080 M1850 530 H2080 M1850 430 V530 M1920 430 V530"/>
+    <path d="M1580 750 H1810 M1580 850 H1810 M1580 750 V850 M1650 750 V850"/>
+    <path d="M1850 750 H2080 M1850 850 H2080 M1850 750 V850 M1920 750 V850"/>
+    <path d="M1580 1040 H1810 M1580 1140 H1810 M1580 1040 V1140 M1650 1040 V1140"/>
+    <path d="M1850 1040 H2080 M1850 1140 H2080 M1850 1040 V1140 M1920 1040 V1140"/>
+
+    <rect x="2360" y="630" width="290" height="130" rx="3"/>
+    <rect x="370" y="108" width="250" height="44" rx="4"/>
+    <rect x="370" y="164" width="250" height="44" rx="4"/>
+    <rect x="1280" y="112" width="280" height="44" rx="4"/>
+    <rect x="1280" y="172" width="280" height="44" rx="4"/>
+    <rect x="1280" y="278" width="280" height="44" rx="4"/>
+    <rect x="370" y="398" width="250" height="44" rx="4"/>
+    <rect x="370" y="458" width="250" height="44" rx="4"/>
+    <rect x="1305" y="448" width="265" height="38" rx="4"/>
+    <rect x="1500" y="540" width="300" height="38" rx="4"/>
+    <rect x="790" y="585" width="370" height="44" rx="4"/>
+    <rect x="1680" y="660" width="520" height="42" rx="4"/>
+    <rect x="1680" y="700" width="520" height="42" rx="4"/>
+    <rect x="370" y="1042" width="250" height="44" rx="4"/>
+    <rect x="370" y="1102" width="250" height="44" rx="4"/>
+    <rect x="1305" y="1038" width="265" height="40" rx="4"/>
+    <rect x="1305" y="1110" width="265" height="40" rx="4"/>
+    <rect x="1400" y="1230" width="900" height="44" rx="4"/>
+  </g>
+  <g fill="#111" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="190" y="154" font-size="22" font-weight="700">Administrator</text>
+    <text x="190" y="444" font-size="22" font-weight="700">Resident</text>
+    <text x="205" y="1089" font-size="20" font-weight="700">HOA Staff / Admin</text>
+
+    <text x="950" y="112" font-size="20" font-weight="700">2.1</text>
+    <text x="950" y="150" font-size="23" font-weight="700">Set Dues Rate &amp; Generate Bills</text>
+    <text x="950" y="184" font-size="17">Apply the configured rate to eligible households</text>
+    <text x="975" y="407" font-size="20" font-weight="700">2.2</text>
+    <text x="975" y="445" font-size="23" font-weight="700">View Bills &amp; Payment History</text>
+    <text x="975" y="480" font-size="17">Show balance, due date, status and prior receipts</text>
+    <text x="975" y="695" font-size="20" font-weight="700">2.3</text>
+    <text x="975" y="733" font-size="23" font-weight="700">Start Online Checkout &amp; Record Result</text>
+    <text x="975" y="768" font-size="17">PayMongo test checkout, or local mock when unconfigured</text>
+    <text x="975" y="803" font-size="17">Successful payments update bill status and receipt data</text>
+    <text x="975" y="1035" font-size="20" font-weight="700">2.4</text>
+    <text x="975" y="1073" font-size="23" font-weight="700">Record Cash Payment &amp; Issue Receipt</text>
+    <text x="975" y="1108" font-size="17">Staff/admin select an unpaid bill; system records cash</text>
+    <text x="975" y="1141" font-size="17">and returns the official receipt number</text>
+
+    <text x="1615" y="153" font-size="17" font-weight="700">D2.1</text>
+    <text x="1850" y="152" font-size="16">Association dues rate</text>
+    <text x="1615" y="308" font-size="17" font-weight="700">D2.2</text>
+    <text x="1730" y="307" font-size="16">Bills created</text>
+    <text x="1615" y="468" font-size="17" font-weight="700">D2.2</text>
+    <text x="1730" y="467" font-size="16">Monthly bills / balances</text>
+    <text x="1885" y="468" font-size="17" font-weight="700">D2.3</text>
+    <text x="2000" y="467" font-size="16">Payments / receipts</text>
+    <text x="1615" y="788" font-size="17" font-weight="700">D2.2</text>
+    <text x="1730" y="787" font-size="16">Bill status</text>
+    <text x="1885" y="788" font-size="17" font-weight="700">D2.3</text>
+    <text x="2000" y="787" font-size="16">Online payment result</text>
+    <text x="1615" y="1078" font-size="17" font-weight="700">D2.2</text>
+    <text x="1730" y="1077" font-size="16">Bill status</text>
+    <text x="1885" y="1078" font-size="17" font-weight="700">D2.3</text>
+    <text x="2000" y="1077" font-size="16">Cash payment / receipt</text>
+    <text x="2505" y="685" font-size="22" font-weight="700">PayMongo</text>
+    <text x="2505" y="718" font-size="17">test checkout</text>
+    <text x="2505" y="745" font-size="15">or local mock flow</text>
+
+    <text x="495" y="127" font-size="14">Rate and billing month</text>
+    <text x="495" y="183" font-size="14">Bill batch summary</text>
+    <text x="1420" y="131" font-size="14">Save rate</text>
+    <text x="1420" y="191" font-size="14">Read configured rate</text>
+    <text x="1420" y="297" font-size="14">Create household bills</text>
+    <text x="495" y="417" font-size="14">Bill / history request</text>
+    <text x="495" y="477" font-size="14">Bill, payment and receipt data</text>
+    <text x="1437" y="473" font-size="13">Bill details</text>
+    <text x="1650" y="566" font-size="13">Payment history</text>
+    <text x="975" y="613" font-size="14">Selected bill and payment method</text>
+    <text x="1940" y="688" font-size="15">Checkout session request</text>
+    <text x="1940" y="728" font-size="15">Payment result / status</text>
+    <text x="495" y="1061" font-size="14">Bill ID for cash recording</text>
+    <text x="495" y="1121" font-size="14">Receipt number / result</text>
+    <text x="1437" y="1064" font-size="13">Verify unpaid bill</text>
+    <text x="1437" y="1136" font-size="13">Mark bill paid</text>
+    <text x="1850" y="1260" font-size="15">Repeated D2.2 and D2.3 symbols refer to the same bill and payment records.</text>
+  </g>
+</svg>

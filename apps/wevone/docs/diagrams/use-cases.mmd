@@ -1,0 +1,59 @@
+flowchart LR
+  resident(("Resident"))
+  staff(("HOA Staff"))
+  admin(("Administrator"))
+  visitor(("Public Visitor"))
+
+  subgraph portal["WEVOne Community Portal"]
+    ucPublic(["View public announcements and house-number map"])
+    ucRegister(["Verify email and submit resident application"])
+    ucLogin(["Sign in and change password when required"])
+    ucBills(["View monthly association dues and payment history"])
+    ucPay(["Start online checkout and view receipt"])
+    ucCommunity(["Read announcements and notifications"])
+    ucConcern(["Submit private concern and follow its status"])
+    ucMap(["Find a household on the village map"])
+    ucPush(["Enable optional browser push"])
+    ucSettings(["Set device-wide dark theme"])
+    ucDues(["Review outstanding dues"])
+    ucCash(["Record cash payment and issue receipt"])
+    ucStaffConcern(["Review concerns and update their status"])
+    ucApprove(["Review proof documents; approve or reject applications"])
+    ucAccounts(["Activate, disable, delete or reset resident accounts"])
+    ucBilling(["Set association-dues rate and generate monthly bills"])
+    ucMapEdit(["Place, move, label or remove active-household pins"])
+    ucAnnouncements(["Publish and manage announcements"])
+    ucReports(["View collection dashboard and export reports"])
+    ucAudit(["Review recorded system activity"])
+  end
+
+  visitor --> ucPublic
+  resident --> ucRegister
+  resident --> ucLogin
+  resident --> ucBills
+  resident --> ucPay
+  resident --> ucCommunity
+  resident --> ucConcern
+  resident --> ucMap
+  resident --> ucPush
+  resident --> ucSettings
+
+  staff --> ucLogin
+  staff --> ucDues
+  staff --> ucCash
+  staff --> ucStaffConcern
+  staff --> ucMap
+  staff --> ucSettings
+
+  admin --> ucLogin
+  admin --> ucApprove
+  admin --> ucAccounts
+  admin --> ucBilling
+  admin --> ucDues
+  admin --> ucCash
+  admin --> ucStaffConcern
+  admin --> ucMapEdit
+  admin --> ucAnnouncements
+  admin --> ucReports
+  admin --> ucAudit
+  admin --> ucSettings
