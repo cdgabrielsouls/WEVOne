@@ -834,6 +834,13 @@
   display: grid;
 }
 
+.billing-rate-notice {
+  margin: 0.9rem 0 0;
+  color: #745a20;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .billing-rate-row {
   min-height: 78px;
   border-top: 1px solid #edf0ec;
@@ -887,6 +894,7 @@
 }
 
 .billing-generate-controls {
+  align-items: flex-end;
   justify-content: flex-start;
   margin-top: 1.25rem;
 }

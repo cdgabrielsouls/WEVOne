@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   Bell,
@@ -23,7 +23,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, Reorder, useReducedMotion } from 'framer-motion'
 import {
   BrowserRouter,
   Link,
@@ -79,6 +79,20 @@ const residentNavigation = [
   { label: 'Concerns', to: '/concerns' },
   { label: 'Map', to: '/map' },
 ]
+type ResidentBottomTab = {
+  id: 'home' | 'bills' | 'announcements' | 'map'
+  label: string
+  to: string
+  icon: typeof House
+}
+
+const residentBottomTabs: ResidentBottomTab[] = [
+  { id: 'home', label: 'Home', to: '/portal', icon: House },
+  { id: 'bills', label: 'Bills', to: '/bills', icon: ReceiptText },
+  { id: 'announcements', label: 'Announcements', to: '/announcements', icon: Bell },
+  { id: 'map', label: 'Map', to: '/map', icon: MapPin },
+]
+const residentBottomTabsStorageKey = 'wevone-resident-mobile-navigation'
 const currentYear = new Date().getFullYear()
 
 const adminNavigation = [
@@ -106,6 +120,100 @@ type HeaderNotification = {
   message: string
   isRead: boolean
   createdAt: string
+}
+
+function loadResidentBottomTabs() {
+  const defaultTabs = [...residentBottomTabs]
+  try {
+    const storedOrder = window.localStorage.getItem(residentBottomTabsStorageKey)
+    if (!storedOrder) return defaultTabs
+    const ids: unknown = JSON.parse(storedOrder)
+    if (!Array.isArray(ids) || ids.length !== residentBottomTabs.length) return defaultTabs
+
+    const tabsById = new Map<string, ResidentBottomTab>(residentBottomTabs.map((tab) => [tab.id, tab]))
+    const orderedTabs: ResidentBottomTab[] = []
+    for (const id of ids) {
+      if (typeof id !== 'string') return defaultTabs
+      const tab = tabsById.get(id)
+      if (!tab || orderedTabs.some((entry) => entry.id === tab.id)) return defaultTabs
+      orderedTabs.push(tab)
+    }
+    return orderedTabs
+  } catch (error) {
+    console.warn('Unable to load resident navigation order.', error)
+    return defaultTabs
+  }
+}
+
+function isIOSDevice() {
+  return /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+}
+
+function ResidentBottomNavigation() {
+  const { user } = useAuth()
+  const [isIOS] = useState(isIOSDevice)
+  const [tabs, setTabs] = useState(loadResidentBottomTabs)
+  const dragging = useRef(false)
+
+  useEffect(() => {
+    if (!isIOS) return
+    try {
+      window.localStorage.setItem(
+        residentBottomTabsStorageKey,
+        JSON.stringify(tabs.map((tab) => tab.id)),
+      )
+    } catch (error) {
+      console.error('Unable to save resident navigation order.', error)
+    }
+  }, [isIOS, tabs])
+
+  if (user?.role !== 'RESIDENT') return null
+
+  return (
+    <nav
+      aria-label="Resident mobile navigation"
+      className={`resident-bottom-nav${isIOS ? ' is-ios' : ''}`}
+    >
+      <Reorder.Group
+        aria-label="Resident navigation options"
+        as="ul"
+        axis="x"
+        className="resident-bottom-nav-list"
+        onReorder={setTabs}
+        values={tabs}
+      >
+        {tabs.map((tab) => {
+          const Icon = tab.icon
+          return (
+            <Reorder.Item
+              className="resident-bottom-nav-item"
+              dragListener={isIOS}
+              key={tab.id}
+              onDragEnd={() => {
+                window.setTimeout(() => { dragging.current = false }, 0)
+              }}
+              onDragStart={() => { dragging.current = true }}
+              value={tab}
+              whileDrag={{ scale: 1.05, zIndex: 2 }}
+            >
+              <NavLink
+                className={({ isActive }) => `resident-bottom-nav-link${isActive ? ' is-active' : ''}`}
+                end={tab.to === '/portal'}
+                onClick={(event) => {
+                  if (dragging.current) event.preventDefault()
+                }}
+                to={tab.to}
+              >
+                <Icon aria-hidden="true" size={19} strokeWidth={1.9} />
+                <span>{tab.label}</span>
+              </NavLink>
+            </Reorder.Item>
+          )
+        })}
+      </Reorder.Group>
+    </nav>
+  )
 }
 
 function Brand() {
@@ -995,6 +1103,7 @@ function App() {
 
 function AppFrame() {
   const { pathname } = useLocation()
+  const { user } = useAuth()
   const isFullScreenLanding = pathname === '/landing'
 
   if (isFullScreenLanding) return <FullScreenLandingCarousel />
@@ -1002,10 +1111,11 @@ function AppFrame() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <div className="app-shell">
+      <div className={`app-shell${user?.role === 'RESIDENT' ? ' has-resident-navigation' : ''}`}>
         <Header />
         <div id="main-content"><PageRoutes /></div>
         <Footer />
+        <ResidentBottomNavigation />
       </div>
     </>
   )

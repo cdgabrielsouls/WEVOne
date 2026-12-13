@@ -5,6 +5,7 @@ import { api, getApiErrorMessage } from '../auth/api'
 import { ExcelExportButton } from '../components/ExcelExportButton'
 import { LoadingState } from '../components/LoadingState'
 import { TablePagination } from '../components/TablePagination'
+import { isDuesRateSaved } from './rate-state'
 import './billing.css'
 
 type BillStatus = 'UNPAID' | 'PENDING' | 'PAID' | 'OVERDUE'
@@ -57,6 +58,8 @@ type BillingStatusRow = {
   residentName: string | null
   bill: BillingStatusBill | null
 }
+
+const newAssociationDuesRateId = 'new-association-dues'
 
 function formatMoney(centavos: number) {
   return new Intl.NumberFormat('en-PH', {
@@ -441,9 +444,24 @@ export function AdminBillingPage() {
     return () => { active = false }
   }, [])
 
+  const configuredRate = rates.find((rate) => rate.name === 'Association Dues')
+  const configuredDraft = configuredRate
+    ? drafts[configuredRate.id] ?? String(configuredRate.defaultAmountCentavos / 100)
+    : ''
+  const rateIsSaved = isDuesRateSaved(configuredRate?.defaultAmountCentavos, configuredDraft)
+  const rateRows = rates.length > 0
+    ? rates
+    : [{
+        id: newAssociationDuesRateId,
+        name: 'Association Dues',
+        defaultAmountCentavos: 0,
+        isMetered: false,
+      }]
+
   async function saveRate(rate: Rate) {
-    const amount = Number(drafts[rate.id])
-    if (!Number.isFinite(amount) || amount < 0 || amount > 1_000_000) {
+    const draft = drafts[rate.id] ?? ''
+    const amount = Number(draft)
+    if (draft.trim() === '' || !Number.isFinite(amount) || amount < 0 || amount > 1_000_000) {
       setError('Enter an amount between ₱0 and ₱1,000,000.')
       return
     }
@@ -451,11 +469,16 @@ export function AdminBillingPage() {
     setError('')
     setMessage('')
     try {
-      const response = await api.put<{ rate: Rate }>(`/billing/rates/${encodeURIComponent(rate.id)}`, {
-        defaultAmountCentavos: Math.round(amount * 100),
-      })
-      setRates((current) => current.map((item) => item.id === rate.id ? response.data.rate : item))
-      setDrafts((current) => ({ ...current, [rate.id]: String(response.data.rate.defaultAmountCentavos / 100) }))
+      const persistedRate = rates.find((item) => item.id === rate.id)
+      const payload = { defaultAmountCentavos: Math.round(amount * 100) }
+      const response = persistedRate
+        ? await api.put<{ rate: Rate }>(`/billing/rates/${encodeURIComponent(rate.id)}`, payload)
+        : await api.post<{ rate: Rate }>('/billing/rates', payload)
+      setRates([response.data.rate])
+      setDrafts((current) => ({
+        ...current,
+        [response.data.rate.id]: String(response.data.rate.defaultAmountCentavos / 100),
+      }))
       setMessage(`${rate.name} rate saved. New bills will use this amount.`)
     } catch (requestError) {
       setError(getApiErrorMessage(requestError))
@@ -465,6 +488,10 @@ export function AdminBillingPage() {
   }
 
   async function generateBills() {
+    if (!rateIsSaved) {
+      setError('Save the monthly association dues amount before generating bills.')
+      return
+    }
     setGenerating(true)
     setError('')
     setMessage('')
@@ -499,7 +526,7 @@ export function AdminBillingPage() {
               <div><span className="billing-overline">MONTHLY DUES</span><h2 id="rates-title">Association dues amount</h2></div>
             </div>
             <div className="billing-rate-list">
-              {rates.map((rate) => (
+              {rateRows.map((rate) => (
                 <div className="billing-rate-row" key={rate.id}>
                   <div><strong>{rate.name}</strong><small>One flat monthly HOA dues charge</small></div>
                   <label className="billing-rate-input">
@@ -526,6 +553,13 @@ export function AdminBillingPage() {
                 </div>
               ))}
             </div>
+            {!rateIsSaved && (
+              <p className="billing-rate-notice" id="billing-rate-required" role="status">
+                {configuredRate
+                  ? 'Save the updated monthly dues amount before generating bills.'
+                  : 'Set and save the monthly dues amount before generating bills.'}
+              </p>
+            )}
           </section>
           <section aria-labelledby="generate-title" className="billing-panel billing-generate-panel">
             <div className="billing-panel-heading">
@@ -538,7 +572,7 @@ export function AdminBillingPage() {
                 <span>Billing month</span>
                 <input aria-label="Billing month" onChange={(event) => setMonth(event.target.value)} type="month" value={month} />
               </label>
-              <button className="button button-primary" disabled={generating || !month} onClick={() => void generateBills()} type="button">
+              <button className="button button-primary" disabled={generating || !month || !rateIsSaved || Boolean(savingRate)} onClick={() => void generateBills()} type="button">
                 {generating ? 'Generating…' : 'Generate monthly bills'} <ArrowRight size={16} />
               </button>
             </div>

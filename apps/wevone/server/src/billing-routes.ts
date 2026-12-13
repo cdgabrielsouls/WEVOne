@@ -151,6 +151,37 @@ router.get('/rates', requireRole('ADMIN'), async (_request, response) => {
   response.json({ rates })
 })
 
+router.post('/rates', requireRole('ADMIN'), async (request, response) => {
+  const parsed = rateSchema.safeParse(request.body)
+  if (!parsed.success) {
+    response.status(400).json({ error: 'Enter a valid non-negative amount.' })
+    return
+  }
+
+  const rate = await prisma.$transaction(async (transaction) => {
+    const configuredRate = await transaction.billItemType.upsert({
+      where: { name: 'Association Dues' },
+      create: {
+        name: 'Association Dues',
+        defaultAmountCentavos: parsed.data.defaultAmountCentavos,
+        isMetered: false,
+      },
+      update: { defaultAmountCentavos: parsed.data.defaultAmountCentavos },
+    })
+    await transaction.auditLog.create({
+      data: {
+        userId: request.authUser!.id,
+        action: 'BILL_RATE_CONFIGURED',
+        entity: 'BillItemType',
+        entityId: configuredRate.id,
+      },
+    })
+    return configuredRate
+  })
+
+  response.status(201).json({ rate })
+})
+
 router.put(
   '/rates/:itemTypeId',
   requireRole('ADMIN'),

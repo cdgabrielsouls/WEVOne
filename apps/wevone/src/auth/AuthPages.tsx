@@ -9,8 +9,6 @@ import {
   CreditCard,
   LogOut,
   Megaphone,
-  House,
-  MapPin,
   MessageSquareText,
   ReceiptText,
   ShieldCheck,
@@ -846,12 +844,6 @@ export function PortalPage() {
               <ArrowRight size={17} />
             </Link>
           </div>
-          <nav className="resident-bottom-nav" aria-label="Resident navigation">
-            <Link className="is-active" to="/portal"><House size={19} /><span>Home</span></Link>
-            <Link to="/bills"><ReceiptText size={19} /><span>Bills</span></Link>
-            <Link to="/announcements"><Megaphone size={19} /><span>Announcements</span></Link>
-            <Link to="/map"><MapPin size={19} /><span>Map</span></Link>
-          </nav>
         </>
       ) : (
         <AuthPageFrame
