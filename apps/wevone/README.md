@@ -239,12 +239,28 @@ environment settings. Set `VAPID_SUBJECT` to a real contact address.
 After Render creates the API, set `WEVONE_API_ORIGIN` on the Netlify site to
 the Render service origin, without `/api`, then redeploy the Netlify site.
 
-Do not run the demo seed script against production. To create the first admin,
-temporarily set `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_NAME`, and
-`BOOTSTRAP_ADMIN_PASSWORD` in the Render environment settings, run
-`npm run bootstrap:admin` once from the Render Shell, then remove those
-temporary variables and redeploy. The command refuses to overwrite an existing
-admin or user.
+Do not run the demo seed script against production. To create demo role accounts
+without Render Shell access, set `BOOTSTRAP_ADMIN_EMAIL`,
+`BOOTSTRAP_ADMIN_NAME`, and `BOOTSTRAP_ADMIN_PASSWORD` in the Render service's
+Environment settings. To also recreate a demo staff account after the free
+database is reset, set `BOOTSTRAP_STAFF_EMAIL`, `BOOTSTRAP_STAFF_NAME`, and
+`BOOTSTRAP_STAFF_PASSWORD`. Redeploy after setting these variables. Startup
+creates each configured account if its email is unused and never changes an
+existing account. Keep these variables set if you want the accounts recreated
+after a database reset; use private, non-reused passwords because they are
+stored in the service's environment settings. If an account with that email
+already exists, its password is not reset; use a different, unused email for a
+new bootstrap account.
+
+The admin can also create additional staff accounts from the admin dashboard.
+Each dashboard-created account is given a randomly generated temporary
+password that must be changed at first sign-in. Share it directly with that
+staff member.
+
+The free Render service uses an ephemeral SQLite database. Accounts and other
+data can be lost when the service restarts or redeploys. The bootstrap
+environment settings can recreate the demo admin and staff accounts at startup,
+but do not preserve other application data.
 
 On iPhone/iPad, publish the site over HTTPS, open it in Safari, use Share >
 Add to Home Screen, launch the installed WEVOne app, sign in, and enable browser

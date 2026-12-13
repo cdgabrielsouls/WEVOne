@@ -1,5 +1,6 @@
 import { BillStatus, PaymentStatus, ResidentApplicationStatus, Role } from '@prisma/client'
 import { Router } from 'express'
+import bcrypt from 'bcryptjs'
 import { z } from 'zod'
 import {
   requireAuth,
@@ -13,6 +14,7 @@ import {
 } from './mail-service.ts'
 import { prisma } from './prisma.ts'
 import { sanitizeProofFileName } from './proof-documents.ts'
+import { createTemporaryPassword } from './security.ts'
 
 const router = Router()
 router.use(requireAuth, requirePasswordUpdated, requireRole('ADMIN'))
@@ -209,6 +211,54 @@ router.get('/residents', async (_request, response) => {
     },
   })
   response.json({ users })
+})
+
+router.post('/staff', async (request, response) => {
+  const parsed = z.object({
+    email: z.string().trim().toLowerCase().email().max(254),
+    fullName: z.string().trim().min(2).max(100),
+  }).safeParse(request.body)
+  if (!parsed.success) {
+    response.status(400).json({ error: 'Enter a valid staff name and email address.' })
+    return
+  }
+
+  const admin = request.authUser
+  if (!admin) {
+    response.status(401).json({ error: 'Authentication required.' })
+    return
+  }
+
+  const temporaryPassword = createTemporaryPassword()
+  const passwordHash = await bcrypt.hash(temporaryPassword, 12)
+  const staff = await prisma.$transaction(async (transaction) => {
+    const user = await transaction.user.create({
+      data: {
+        email: parsed.data.email,
+        fullName: parsed.data.fullName,
+        passwordHash,
+        role: Role.STAFF,
+        isActive: true,
+        mustChangePassword: true,
+      },
+      select: { id: true, email: true, fullName: true },
+    })
+    await transaction.auditLog.create({
+      data: {
+        userId: admin.id,
+        action: 'STAFF_ACCOUNT_CREATED',
+        entity: 'User',
+        entityId: user.id,
+      },
+    })
+    return user
+  })
+
+  response.status(201).json({
+    message: 'Staff account created. Share the temporary password securely; it must be changed at first sign-in.',
+    staff,
+    temporaryPassword,
+  })
 })
 
 router.patch('/residents/:residentId/status', async (request, response) => {

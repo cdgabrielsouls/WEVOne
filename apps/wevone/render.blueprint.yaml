@@ -6,7 +6,7 @@ services:
     region: singapore
     rootDir: apps/wevone
     buildCommand: npm ci --include=dev && npm run db:generate
-    startCommand: npx prisma migrate deploy --schema server/prisma/schema.prisma && npm run dev:server
+    startCommand: npx prisma migrate deploy --schema server/prisma/schema.prisma && npm run bootstrap:admin && npm run dev:server
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION

@@ -76,6 +76,11 @@ export function AdminDashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [staffName, setStaffName] = useState('')
+  const [staffEmail, setStaffEmail] = useState('')
+  const [staffCreating, setStaffCreating] = useState(false)
+  const [staffError, setStaffError] = useState('')
+  const [createdStaff, setCreatedStaff] = useState<{ email: string; temporaryPassword: string } | null>(null)
 
   async function load() {
     setLoading(true)
@@ -93,6 +98,30 @@ export function AdminDashboardPage() {
   useEffect(() => {
     void load()
   }, [month])
+
+  async function createStaffAccount(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setStaffCreating(true)
+    setStaffError('')
+    setCreatedStaff(null)
+    try {
+      const response = await api.post<{
+        staff: { email: string }
+        temporaryPassword: string
+      }>('/admin/staff', { fullName: staffName, email: staffEmail })
+      setCreatedStaff({
+        email: response.data.staff.email,
+        temporaryPassword: response.data.temporaryPassword,
+      })
+      setStaffName('')
+      setStaffEmail('')
+      void load()
+    } catch (requestError) {
+      setStaffError(getApiErrorMessage(requestError))
+    } finally {
+      setStaffCreating(false)
+    }
+  }
 
   const maxChart = data ? Math.max(...data.chart.map((item) => item.collectedCentavos), 1) : 1
 
@@ -168,6 +197,48 @@ export function AdminDashboardPage() {
           </div>
         </>
       ) : null}
+      <section className="admin-panel report-card">
+        <h2>Create a staff account</h2>
+        <p>Generate a staff login with a one-time password. The staff member must choose a new password after signing in.</p>
+        {staffError && <div className="admin-feedback is-error" role="alert"><CircleAlert size={18} />{staffError}</div>}
+        {createdStaff && (
+          <div className="admin-feedback" role="status">
+            <Check size={18} />
+            <span>
+              Account created for <strong>{createdStaff.email}</strong>. Temporary password:
+              {' '}<code>{createdStaff.temporaryPassword}</code>. Share it securely; it will not be shown again.
+            </span>
+          </div>
+        )}
+        <form className="staff-account-form" onSubmit={(event) => void createStaffAccount(event)}>
+          <div className="form-field">
+            <label htmlFor="staff-account-name">Full name</label>
+            <input
+              autoComplete="name"
+              id="staff-account-name"
+              maxLength={100}
+              onChange={(event) => setStaffName(event.target.value)}
+              required
+              value={staffName}
+            />
+          </div>
+          <div className="form-field">
+            <label htmlFor="staff-account-email">Email address</label>
+            <input
+              autoComplete="email"
+              id="staff-account-email"
+              maxLength={254}
+              onChange={(event) => setStaffEmail(event.target.value)}
+              required
+              type="email"
+              value={staffEmail}
+            />
+          </div>
+          <button className="button button-primary" disabled={staffCreating} type="submit">
+            {staffCreating ? 'Creating account…' : 'Create staff account'}
+          </button>
+        </form>
+      </section>
     </Frame>
   )
 }
