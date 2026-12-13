@@ -4,6 +4,7 @@ services:
     runtime: node
     plan: free
     region: singapore
+    rootDir: apps/wevone
     buildCommand: npm ci --include=dev && npm run db:generate
     startCommand: npx prisma migrate deploy --schema server/prisma/schema.prisma && npm run dev:server
     healthCheckPath: /api/health
@@ -17,16 +18,4 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: APP_BASE_URL
-        sync: false
-      - key: VAPID_PUBLIC_KEY
-        sync: false
-      - key: VAPID_PRIVATE_KEY
-        sync: false
-      - key: VAPID_SUBJECT
-        sync: false
-      - key: BREVO_SMTP_USER
-        sync: false
-      - key: BREVO_SMTP_KEY
-        sync: false
-      - key: BREVO_FROM_EMAIL
-        sync: false
+        value: https://wevone-frontend.vercel.app
