@@ -207,7 +207,8 @@ on the API host; do not put server secrets in Netlify's `VITE_*` variables.
 
 Vercel builds and hosts the Vite/PWA frontend using `vercel.json`. Client-side
 routes fall back to `index.html`, and `/api/*` is proxied to the Render API at
-`https://wevone-api.onrender.com`. In the deployment repository, set the
+`https://wevone-api.onrender.com`. The production URL is
+`https://wevone.vercel.app`. In the deployment repository, set the
 Vercel project Root Directory to `apps/wevone`. On Render, create a Blueprint
 using `apps/wevone/render.blueprint.yaml`. If Render assigns a different
 service URL, update the API rewrite in `vercel.json`. Set `APP_BASE_URL` on
