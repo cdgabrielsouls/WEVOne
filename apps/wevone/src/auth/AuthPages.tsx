@@ -215,6 +215,8 @@ export function RegisterPage() {
   const [proofFiles, setProofFiles] = useState<File[]>([])
   const [email, setEmail] = useState('')
   const [registrationToken, setRegistrationToken] = useState('')
+  const [emailVerificationRequired, setEmailVerificationRequired] = useState(true)
+  const [registrationOptionsLoading, setRegistrationOptionsLoading] = useState(!import.meta.env.DEV)
   const [step, setStep] = useState<'email' | 'code' | 'profile' | 'pending'>('email')
   const [isBusy, setIsBusy] = useState(false)
   const emailForm = useForm<EmailFields>({
@@ -233,6 +235,22 @@ export function RegisterPage() {
   const { register: registerCode, handleSubmit: handleCodeSubmit, formState: { errors: codeErrors } } = codeForm
   const { register: registerProfile, handleSubmit: handleProfileSubmit, formState: { errors: profileErrors } } = profileForm
 
+  useEffect(() => {
+    if (import.meta.env.DEV) return
+    let active = true
+    api.get<{ emailVerificationRequired: boolean }>('/auth/registration-options')
+      .then(({ data }) => {
+        if (active) setEmailVerificationRequired(data.emailVerificationRequired)
+      })
+      .catch((error: unknown) => {
+        if (active) setServerError(getApiErrorMessage(error))
+      })
+      .finally(() => {
+        if (active) setRegistrationOptionsLoading(false)
+      })
+    return () => { active = false }
+  }, [])
+
   async function sendCode(address: string) {
     setServerError('')
     setFeedback('')
@@ -243,6 +261,13 @@ export function RegisterPage() {
         setEmail(normalizedEmail)
         codeForm.reset({ code: '' })
         setStep('code')
+        return
+      }
+
+      if (!emailVerificationRequired) {
+        setEmail(normalizedEmail)
+        setStep('profile')
+        setFeedback('Email verification is temporarily skipped. Upload proof documents; the HOA must manually confirm your email before approval.')
         return
       }
 
@@ -283,6 +308,10 @@ export function RegisterPage() {
 
   async function submitProfile(values: RegistrationProfileFields) {
     setServerError('')
+    if (!import.meta.env.DEV && !emailVerificationRequired && proofFiles.length === 0) {
+      setProofUploadError('Upload at least one proof document because email verification is unavailable.')
+      return
+    }
     setIsBusy(true)
     try {
       const formData = new FormData()
@@ -296,9 +325,14 @@ export function RegisterPage() {
         await api.post('/auth/register/demo-submit', formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         })
-      } else {
+      } else if (emailVerificationRequired) {
         formData.append('registrationToken', registrationToken)
         await api.post('/auth/register/submit', formData, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        })
+      } else {
+        formData.append('email', email)
+        await api.post('/auth/register/unverified-submit', formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         })
       }
@@ -313,10 +347,14 @@ export function RegisterPage() {
   return (
     <AuthPageFrame
       description={step === 'pending'
-        ? 'The HOA will review your application. You can sign in once it is approved.'
+        ? emailVerificationRequired || import.meta.env.DEV
+          ? 'The HOA will review your application. You can sign in once it is approved.'
+          : 'The HOA will review your application. Since email verification is unavailable, contact the HOA directly to confirm your email and check your application status.'
         : import.meta.env.DEV
           ? 'Enter your email and household details for HOA approval.'
-          : 'Verify your email, enter your household details, and wait for HOA approval.'}
+          : emailVerificationRequired
+            ? 'Verify your email, enter your household details, and wait for HOA approval.'
+            : 'Apply without email verification while SMTP is unavailable. HOA approval and proof documents are still required.'}
       eyebrow="RESIDENT REGISTRATION"
       title={step === 'pending' ? 'Application submitted.' : 'Create your resident account.'}
     >
@@ -324,14 +362,16 @@ export function RegisterPage() {
         <div className="auth-status-card success-card" role="status">
           <span className="auth-form-mark"><Check size={23} /></span>
           <h2>Thanks, {profileForm.getValues('fullName')}.</h2>
-          <p>Your application is waiting for HOA approval. We’ll email you when a decision is made.</p>
+          <p>{emailVerificationRequired || import.meta.env.DEV
+            ? 'Your application is waiting for HOA approval. We’ll email you when a decision is made.'
+            : 'Your application is waiting for HOA approval. Your email has not been verified, so the HOA must confirm it manually. Email decision notices are unavailable until SMTP is configured.'}</p>
           <Link className="button button-primary" to="/login">Back to sign in <ArrowRight size={16} /></Link>
         </div>
       ) : (
         <div className="auth-form">
           <span className="auth-form-mark"><ShieldCheck size={24} /></span>
           <h2>{step === 'email'
-            ? import.meta.env.DEV ? 'Start your application' : 'Verify your email'
+            ? import.meta.env.DEV || !emailVerificationRequired ? 'Start your application' : 'Verify your email'
             : step === 'code' ? 'Enter your code' : 'Your household profile'}</h2>
           {serverError && <div className="form-alert" role="alert">{serverError}</div>}
           {feedback && <p className="form-success" role="status">{feedback}</p>}
@@ -339,7 +379,11 @@ export function RegisterPage() {
           {step === 'email' && (
             <form onSubmit={handleEmailSubmit((values) => void sendCode(values.email))} noValidate>
               {!import.meta.env.DEV && (
-                <p className="auth-form-subtitle">We’ll send a one-time verification code to this email.</p>
+                <p className="auth-form-subtitle">
+                  {emailVerificationRequired
+                    ? 'We’ll send a one-time verification code to this email.'
+                    : 'Email verification is temporarily unavailable. The HOA will verify your information and uploaded proof before approval.'}
+                </p>
               )}
               <FormField
                 {...registerEmail('email')}
@@ -350,10 +394,12 @@ export function RegisterPage() {
                 placeholder="name@example.com"
                 type="email"
               />
-              <button className="button button-primary auth-submit" disabled={isBusy} type="submit">
+              <button className="button button-primary auth-submit" disabled={isBusy || registrationOptionsLoading} type="submit">
                 {isBusy
-                  ? 'Sending code…'
-                  : 'Send verification code'} <ArrowRight size={17} />
+                  ? emailVerificationRequired || import.meta.env.DEV ? 'Sending code…' : 'Continuing…'
+                  : emailVerificationRequired || import.meta.env.DEV
+                    ? 'Send verification code'
+                    : 'Continue'} <ArrowRight size={17} />
               </button>
             </form>
           )}
@@ -433,11 +479,14 @@ export function RegisterPage() {
                 type="password"
               />
               <div className="form-field">
-                <label htmlFor="registration-proofs">Proof documents (optional)</label>
+                <label htmlFor="registration-proofs">
+                  Proof documents {emailVerificationRequired || import.meta.env.DEV ? '(optional)' : '(required without email verification)'}
+                </label>
                 <input
                   accept="image/*,.pdf,application/pdf"
                   id="registration-proofs"
                   multiple
+                  required={!emailVerificationRequired && !import.meta.env.DEV}
                   onChange={(event) => {
                     const selected = Array.from(event.currentTarget.files ?? [])
                     const invalid = selected.length > 5
@@ -456,7 +505,11 @@ export function RegisterPage() {
                   }}
                   type="file"
                 />
-                <span className="auth-form-subtitle">Images or PDFs, up to 5 files and 8 MB each.</span>
+                <span className="auth-form-subtitle">
+                  {emailVerificationRequired || import.meta.env.DEV
+                    ? 'Images or PDFs, up to 5 files and 8 MB each.'
+                    : 'At least one image or PDF is required. Upload no more than 5 files, 8 MB each.'}
+                </span>
                 {proofFiles.length > 0 && (
                   <span className="auth-form-subtitle">{proofFiles.map((file) => file.name).join(', ')}</span>
                 )}

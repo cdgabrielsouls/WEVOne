@@ -6,6 +6,7 @@ const environmentSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   DEMO_REGISTRATION_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  ALLOW_UNVERIFIED_REGISTRATION: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   PAYMONGO_SECRET_KEY: z.string()
     .refine((value) => value.startsWith('sk_test_'), 'PAYMONGO_SECRET_KEY must be a PayMongo test key')
     .optional(),

@@ -4,6 +4,7 @@ import {
   hashEmailVerificationCode,
   isValidHouseNumber,
 } from '../server/src/security.ts'
+import { canSubmitWithoutEmailVerification } from '../server/src/registration-policy.ts'
 
 describe('resident registration security helpers', () => {
   it('accepts ordinary house labels and rejects empty or overly long values', () => {
@@ -19,5 +20,11 @@ describe('resident registration security helpers', () => {
     expect(code).toMatch(/^\d{6}$/)
     expect(hashEmailVerificationCode('resident@example.test', code, 'secret'))
       .not.toBe(hashEmailVerificationCode('other@example.test', code, 'secret'))
+  })
+
+  it('only allows unverified applications when explicitly enabled and SMTP is unavailable', () => {
+    expect(canSubmitWithoutEmailVerification(false, true)).toBe(true)
+    expect(canSubmitWithoutEmailVerification(false, false)).toBe(false)
+    expect(canSubmitWithoutEmailVerification(true, true)).toBe(false)
   })
 })

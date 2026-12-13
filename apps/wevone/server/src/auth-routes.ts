@@ -27,6 +27,7 @@ import {
   hashRegistrationToken,
   isValidHouseNumber,
 } from './security.ts'
+import { canSubmitWithoutEmailVerification } from './registration-policy.ts'
 import {
   EmailDeliveryError,
   isBrevoSmtpConfigured,
@@ -64,7 +65,7 @@ const residentRegistrationProfileSchema = z.object({
 const residentRegistrationSchema = residentRegistrationProfileSchema.extend({
   registrationToken: z.string().min(32).max(128),
 })
-const demoResidentRegistrationSchema = residentRegistrationProfileSchema.extend({
+const unverifiedResidentRegistrationSchema = residentRegistrationProfileSchema.extend({
   email: z.string().trim().email().max(254),
 })
 
@@ -228,6 +229,7 @@ async function createPendingResidentApplication(
     const application = await transaction.residentApplication.create({
       data: {
         email,
+        emailVerified: Boolean(verification?.verifiedAt),
         pendingEmail: email,
         fullName: profile.fullName,
         phone: profile.phone || null,
@@ -329,6 +331,15 @@ router.post('/login', loginLimiter, async (request, response) => {
       phone: user.phone,
       mustChangePassword: user.mustChangePassword,
     },
+  })
+})
+
+router.get('/registration-options', (_request, response) => {
+  response.json({
+    emailVerificationRequired: !canSubmitWithoutEmailVerification(
+      isBrevoSmtpConfigured(),
+      config.ALLOW_UNVERIFIED_REGISTRATION,
+    ),
   })
 })
 
@@ -462,7 +473,7 @@ router.post('/register/demo-submit', registrationLimiter, parseRegistrationProof
     return
   }
 
-  const parsed = demoResidentRegistrationSchema.safeParse(request.body)
+  const parsed = unverifiedResidentRegistrationSchema.safeParse(request.body)
   if (!parsed.success) {
     response.status(400).json({ error: 'Enter your email, name, house number, and a password of at least 10 characters.' })
     return
@@ -471,6 +482,36 @@ router.post('/register/demo-submit', registrationLimiter, parseRegistrationProof
   const proofs = getRegistrationProofs(request)
   if (!proofs) {
     response.status(400).json({ error: 'Proofs must be valid image files or PDFs.' })
+    return
+  }
+
+  const { email, ...profile } = parsed.data
+  const result = await createPendingResidentApplication(profile, { demoEmail: email.toLowerCase() }, proofs)
+  respondToRegistration(response, result)
+})
+
+router.post('/register/unverified-submit', registrationLimiter, parseRegistrationProofs, async (request, response) => {
+  if (!canSubmitWithoutEmailVerification(
+    isBrevoSmtpConfigured(),
+    config.ALLOW_UNVERIFIED_REGISTRATION,
+  )) {
+    response.status(404).json({ error: 'Not found.' })
+    return
+  }
+
+  const parsed = unverifiedResidentRegistrationSchema.safeParse(request.body)
+  if (!parsed.success) {
+    response.status(400).json({ error: 'Enter your email, name, house number, and a password of at least 10 characters.' })
+    return
+  }
+
+  const proofs = getRegistrationProofs(request)
+  if (!proofs) {
+    response.status(400).json({ error: 'Proofs must be valid image files or PDFs.' })
+    return
+  }
+  if (proofs.length === 0) {
+    response.status(400).json({ error: 'Upload at least one proof document because email verification is unavailable.' })
     return
   }
 

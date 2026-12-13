@@ -329,6 +329,7 @@ router.get('/applications', async (_request, response) => {
     select: {
       id: true,
       email: true,
+      emailVerified: true,
       fullName: true,
       phone: true,
       houseNumber: true,
@@ -373,7 +374,10 @@ router.get('/applications/:applicationId/proofs/:proofId', async (request, respo
 })
 
 router.post('/applications/:applicationId/decision', async (request, response) => {
-  const parsed = z.object({ decision: z.enum(['APPROVE', 'REJECT']) }).safeParse(request.body)
+  const parsed = z.object({
+    decision: z.enum(['APPROVE', 'REJECT']),
+    confirmUnverifiedEmail: z.boolean().optional(),
+  }).safeParse(request.body)
   if (!parsed.success) {
     response.status(400).json({ error: 'Choose whether to approve or reject this application.' })
     return
@@ -401,6 +405,9 @@ router.post('/applications/:applicationId/decision', async (request, response) =
 
     const now = new Date()
     if (parsed.data.decision === 'APPROVE') {
+      if (!application.emailVerified && !parsed.data.confirmUnverifiedEmail) {
+        return { kind: 'email-unverified' as const }
+      }
       if (!application.passwordHash) return { kind: 'missing-password' as const }
       if (await transaction.user.findUnique({ where: { email: application.email }, select: { id: true } })) {
         return { kind: 'email-conflict' as const }
@@ -486,6 +493,10 @@ router.post('/applications/:applicationId/decision', async (request, response) =
   }
   if (result.kind === 'already-reviewed') {
     response.status(409).json({ error: 'This application has already been reviewed.' })
+    return
+  }
+  if (result.kind === 'email-unverified') {
+    response.status(409).json({ error: 'Confirm the applicant’s identity and email directly with the HOA before approving.' })
     return
   }
   if (result.kind === 'missing-password') {

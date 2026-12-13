@@ -19,3 +19,5 @@ services:
         generateValue: true
       - key: APP_BASE_URL
         value: https://wevone.vercel.app
+      - key: ALLOW_UNVERIFIED_REGISTRATION
+        value: "true"

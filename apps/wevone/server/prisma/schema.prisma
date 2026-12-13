@@ -104,6 +104,7 @@ model EmailVerification {
 model ResidentApplication {
   id                  String                    @id @default(cuid())
   email               String
+  emailVerified       Boolean                   @default(true)
   pendingEmail        String?                   @unique
   fullName            String
   phone               String?

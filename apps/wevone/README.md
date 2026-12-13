@@ -27,6 +27,13 @@ only, set `DEMO_REGISTRATION_ENABLED=true` in `.env` to skip email verification;
 applications still need admin approval. This bypass is disabled in production.
 Restart the API after changing `.env`.
 
+The free demo deployment can temporarily accept applications without email
+verification when SMTP is unavailable and `ALLOW_UNVERIFIED_REGISTRATION=true`.
+Each such application must include proof documents and stays pending until the
+HOA confirms the applicant's identity and email. Decision emails remain
+unavailable until SMTP is configured. Set the flag to `false` or configure SMTP
+to require email verification again.
+
 The SQLite database is stored at `server/prisma/dev.db`. The seed script prints
 the demo credentials and one-time activation codes in the terminal. Rerunning
 the seed resets the demo passwords and regenerates unused sample activation
@@ -68,6 +75,10 @@ seed.
   attempts.
 - A submitted application stays pending until an administrator approves it.
   Only approved applications become resident accounts and can sign in.
+- If SMTP is unavailable and `ALLOW_UNVERIFIED_REGISTRATION=true`, applicants
+  can submit without email verification only with at least one proof document.
+  The admin review page flags unverified emails and requires confirmation before
+  approval. This option is disabled by default.
 - House numbers are exactly eight digits (for example, `12345678`). A unique
   database reservation prevents duplicate pending applications, and the
   household constraint prevents more than one account per house.

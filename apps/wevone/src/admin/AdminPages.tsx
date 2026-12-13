@@ -34,6 +34,7 @@ type AuditLog = {
 type ResidentApplication = {
   id: string
   email: string
+  emailVerified: boolean
   fullName: string
   phone: string | null
   houseNumber: string
@@ -520,6 +521,11 @@ export function ResidentApplicationsPage() {
 
   async function decide(application: ResidentApplication, decision: 'APPROVE' | 'REJECT') {
     if (
+      decision === 'APPROVE'
+      && !application.emailVerified
+      && !window.confirm('This applicant has not verified their email. Confirm their identity and email directly with the HOA before approving?')
+    ) return
+    if (
       decision === 'REJECT'
       && !window.confirm(`Reject the account application for house ${application.houseNumber}?`)
     ) return
@@ -530,7 +536,10 @@ export function ResidentApplicationsPage() {
     try {
       const response = await api.post<{ message: string; notificationWarning: string | null }>(
         `/admin/applications/${encodeURIComponent(application.id)}/decision`,
-        { decision },
+        {
+          decision,
+          confirmUnverifiedEmail: decision === 'APPROVE' && !application.emailVerified,
+        },
       )
       setMessage([response.data.message, response.data.notificationWarning].filter(Boolean).join(' '))
       await loadApplications()
@@ -595,10 +604,11 @@ export function ResidentApplicationsPage() {
           </div>
           <ExcelExportButton
             filename="wevone-resident-applications"
-            headers={['Applicant', 'Email', 'Phone', 'House number', 'Proof documents', 'Submitted', 'Status']}
+            headers={['Applicant', 'Email', 'Email verification', 'Phone', 'House number', 'Proof documents', 'Submitted', 'Status']}
             rows={filteredApplications.map((application) => [
               application.fullName,
               application.email,
+              application.emailVerified ? 'Verified' : 'Not verified',
               application.phone,
               application.houseNumber,
               application.proofs.length,
@@ -623,7 +633,12 @@ export function ResidentApplicationsPage() {
                 {visibleApplications.map((application) => (
                   <tr key={application.id}>
                     <td>{application.fullName}</td>
-                    <td>{application.email}</td>
+                    <td>
+                      {application.email}
+                      {!application.emailVerified && (
+                        <small className="application-email-verification">Not verified — confirm manually before approval</small>
+                      )}
+                    </td>
                     <td>{application.phone || '—'}</td>
                     <td><strong>{application.houseNumber}</strong></td>
                     <td>

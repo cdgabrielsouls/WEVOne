@@ -388,6 +388,13 @@
   gap: 0.45rem;
 }
 
+.application-email-verification {
+  display: block;
+  margin-top: 0.3rem;
+  color: #a45b11;
+  font-size: 0.72rem;
+}
+
 .application-actions .button {
   min-height: 36px;
   padding: 0.45rem 0.7rem;
