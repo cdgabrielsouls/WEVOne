@@ -209,17 +209,17 @@ Vercel builds and hosts the Vite/PWA frontend using `vercel.json`. Client-side
 routes fall back to `index.html`, and `/api/*` is proxied to the Render API at
 `https://wevone-api.onrender.com`. In the deployment repository, set the
 Vercel project Root Directory to `apps/wevone`. On Render, create a Blueprint
-using `apps/wevone/render.yaml`. If Render assigns a different service URL,
-update the API rewrite in `vercel.json`. Set `APP_BASE_URL` on Render to the
-Vercel production URL. Keep server secrets on Render; do not add them to
-Vercel's `VITE_*` variables.
+using `apps/wevone/render.blueprint.yaml`. If Render assigns a different
+service URL, update the API rewrite in `vercel.json`. Set `APP_BASE_URL` on
+Render to the Vercel production URL. Keep server secrets on Render; do not add
+them to Vercel's `VITE_*` variables.
 
-The included `render.yaml` is configured for a no-cost demo API. Render's free
-service can sleep when idle, and its `/tmp` SQLite database is ephemeral: data
-can be lost after a restart or redeploy, and hourly reminders are not reliable.
-Do not use this setup for real resident or payment records. For production,
-change the service to a paid always-on plan, attach a persistent disk at
-`/var/data`, and set `DATABASE_URL=file:/var/data/wevone.db`. Set
+The included `render.blueprint.yaml` is configured for a no-cost demo API.
+Render's free service can sleep when idle, and its `/tmp` SQLite database is
+ephemeral: data can be lost after a restart or redeploy, and hourly reminders
+are not reliable. Do not use this setup for real resident or payment records.
+For production, change the service to a paid always-on plan, attach a persistent
+disk at `/var/data`, and set `DATABASE_URL=file:/var/data/wevone.db`. Set
 `APP_BASE_URL` to the frontend's HTTPS origin, and provide Brevo SMTP and VAPID
 values as Render environment variables. Generate a VAPID key pair with
 `npx web-push generate-vapid-keys`; keep the private key only in Render's
