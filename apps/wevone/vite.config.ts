@@ -25,7 +25,7 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         icons: [
-          { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: '/wevone-app-icon.png', sizes: '550x550', type: 'image/png', purpose: 'any' },
         ],
       },
     }),

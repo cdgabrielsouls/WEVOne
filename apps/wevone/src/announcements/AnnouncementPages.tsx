@@ -341,7 +341,9 @@ export function AnnouncementManagerPage() {
         : data.pushAttempted === 0
           ? 'No resident devices are subscribed to push yet.'
           : data.pushFailed > 0
-            ? `${data.pushSent} of ${data.pushAttempted} push notifications sent; ${data.pushFailed} failed (HTTP ${data.pushFailureStatusCodes.join(', ') || 'unknown'}).`
+            ? data.pushFailureStatusCodes.some((statusCode) => statusCode === 401 || statusCode === 403)
+              ? `${data.pushSent} of ${data.pushAttempted} push notifications sent; the provider rejected the VAPID credentials. Check that both VAPID keys on Render are a matching pair.`
+              : `${data.pushSent} of ${data.pushAttempted} push notifications sent; ${data.pushFailed} failed (HTTP ${data.pushFailureStatusCodes.join(', ') || 'unknown'}).`
             : `${data.pushSent} push notification${data.pushSent === 1 ? '' : 's'} sent.`
       setMessage(`Announcement posted. Active residents received an in-app notification. ${pushSummary}`)
       await load()
