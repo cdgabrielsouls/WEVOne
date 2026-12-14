@@ -102,7 +102,6 @@ export function NotificationsPage() {
   const [error, setError] = useState('')
   const [marking, setMarking] = useState(false)
   const [pushMessage, setPushMessage] = useState('')
-  const [pushBusy, setPushBusy] = useState(false)
   const [testPushBusy, setTestPushBusy] = useState(false)
   const [pushSubscribed, setPushSubscribed] = useState(false)
   const [forceResubscribe, setForceResubscribe] = useState(false)
@@ -120,56 +119,45 @@ export function NotificationsPage() {
     return expectedKey.every((byte, index) => byte === currentBytes[index])
   }
 
-  async function enablePush() {
-    setPushBusy(true)
-    setPushMessage('')
-    setError('')
-    try {
-      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-        throw new Error('Web Push is not supported in this browser.')
-      }
-      const permission = await Notification.requestPermission()
-      if (permission !== 'granted') {
-        throw new Error('Notification permission was not granted.')
-      }
-      const keyResponse = await api.get<{ publicKey: string | null }>('/announcements/push/public-key')
-      if (!keyResponse.data.publicKey) {
-        throw new Error('Web Push has not been configured by the HOA. In-app notifications will still work.')
-      }
-      const registration = await navigator.serviceWorker.ready
-      const applicationServerKey = urlBase64ToUint8Array(keyResponse.data.publicKey)
-      let subscription = await registration.pushManager.getSubscription()
-      if (subscription && (forceResubscribe || !hasMatchingApplicationServerKey(
-        subscription.options.applicationServerKey,
-        applicationServerKey,
-      ))) {
-        const oldEndpoint = subscription.endpoint
-        await subscription.unsubscribe()
-        await api.delete('/announcements/push/subscribe', { data: { endpoint: oldEndpoint } })
-        subscription = null
-      }
-      if (!subscription) {
-        subscription = await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: applicationServerKey.buffer,
-        })
-      }
-      const subscriptionJson = subscription.toJSON()
-      await api.post('/announcements/push/subscribe', {
-        endpoint: subscription.endpoint,
-        keys: {
-          p256dh: subscriptionJson.keys?.p256dh,
-          auth: subscriptionJson.keys?.auth,
-        },
-      })
-      setPushSubscribed(true)
-      setForceResubscribe(false)
-      setPushMessage('Phone notifications are enabled on this device.')
-    } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : getApiErrorMessage(requestError))
-    } finally {
-      setPushBusy(false)
+  async function ensurePushSubscription() {
+    if (!('serviceWorker' in navigator) || typeof Notification === 'undefined' || !('PushManager' in window)) {
+      throw new Error('Phone push notifications are not supported in this browser.')
     }
+    const permission = Notification.permission === 'granted'
+      ? 'granted'
+      : await Notification.requestPermission()
+    if (permission !== 'granted') throw new Error('Notification permission was not granted.')
+
+    const { data: keyData } = await api.get<{ publicKey: string | null }>('/announcements/push/public-key')
+    if (!keyData.publicKey) throw new Error('Web Push has not been configured by the HOA.')
+
+    const registration = await navigator.serviceWorker.ready
+    const applicationServerKey = urlBase64ToUint8Array(keyData.publicKey)
+    let subscription = await registration.pushManager.getSubscription()
+    if (subscription && (forceResubscribe || !hasMatchingApplicationServerKey(
+      subscription.options.applicationServerKey,
+      applicationServerKey,
+    ))) {
+      const oldEndpoint = subscription.endpoint
+      await subscription.unsubscribe()
+      await api.delete('/announcements/push/subscribe', { data: { endpoint: oldEndpoint } })
+      subscription = null
+    }
+    if (!subscription) {
+      subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: applicationServerKey.buffer,
+      })
+    }
+
+    const keys = subscription.toJSON().keys
+    if (!keys?.p256dh || !keys.auth) throw new Error('This browser returned an incomplete push subscription.')
+    await api.post('/announcements/push/subscribe', {
+      endpoint: subscription.endpoint,
+      keys: { p256dh: keys.p256dh, auth: keys.auth },
+    })
+    setPushSubscribed(true)
+    setForceResubscribe(false)
   }
 
   async function sendTestPush() {
@@ -177,6 +165,7 @@ export function NotificationsPage() {
     setPushMessage('')
     setError('')
     try {
+      await ensurePushSubscription()
       const { data } = await api.post<{ sent: number }>('/announcements/push/test')
       setPushMessage(`Test push sent to ${data.sent} subscription${data.sent === 1 ? '' : 's'}. Check your phone notification banner.`)
     } catch (requestError) {
@@ -251,13 +240,8 @@ export function NotificationsPage() {
     >
       {error && <div className="announcement-feedback is-error" role="alert"><CircleAlert size={18} />{error}</div>}
       {pushMessage && <div className="announcement-feedback" role="status"><Check size={18} />{pushMessage}</div>}
-      {!pushSubscribed && (
-        <button className="button button-outline announcement-mark-all" disabled={pushBusy} onClick={() => void enablePush()} type="button">
-          <Bell size={17} /> {pushBusy ? 'Setting up…' : 'Set up phone notifications'}
-        </button>
-      )}
       <button className="button button-outline announcement-mark-all" disabled={testPushBusy} onClick={() => void sendTestPush()} type="button">
-        <Bell size={17} /> {testPushBusy ? 'Sending test…' : 'Send test notification'}
+        <Bell size={17} /> {testPushBusy ? 'Setting up & testing…' : pushSubscribed ? 'Send test notification' : 'Set up & test phone notifications'}
       </button>
       {!loading && notifications.some((notification) => !notification.isRead) && (
         <button className="button button-outline announcement-mark-all" disabled={marking} onClick={() => void markRead()} type="button">
