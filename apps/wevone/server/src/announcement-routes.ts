@@ -140,7 +140,20 @@ router.post('/push/test', requireAuth, requirePasswordUpdated, async (request, r
     response.status(409).json({ error: 'This account has no saved push subscription. Enable browser notifications on this device first.' })
     return
   }
+  if (result.sent === 0 && result.removed > 0 && result.failed === 0) {
+    response.status(410).json({ error: 'The saved phone subscription expired. Refresh the phone notification setup and try again.' })
+    return
+  }
   if (result.sent === 0) {
+    const statusCode = result.failureStatusCodes[0]
+    if (statusCode === 401 || statusCode === 403) {
+      response.status(502).json({ error: `The push provider rejected the API VAPID credentials (HTTP ${statusCode}). Confirm VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY are a matching pair on Render.` })
+      return
+    }
+    if (statusCode) {
+      response.status(502).json({ error: `The push provider rejected delivery with HTTP ${statusCode}. Check the API logs for its response.` })
+      return
+    }
     response.status(502).json({ error: 'The push service could not deliver a test notification. Check the API logs for the delivery error.' })
     return
   }
@@ -215,6 +228,7 @@ router.post('/', async (request, response) => {
   let pushAttempted = 0
   let pushFailed = 0
   let pushEnabled = true
+  const pushFailureStatusCodes: number[] = []
   for (const resident of announcement.residents) {
     const result = await sendPushToUser(resident.id, {
       title: parsed.data.title,
@@ -225,6 +239,9 @@ router.post('/', async (request, response) => {
     pushAttempted += result.attempted
     pushFailed += result.failed
     pushEnabled = pushEnabled && result.enabled
+    for (const statusCode of result.failureStatusCodes) {
+      if (!pushFailureStatusCodes.includes(statusCode)) pushFailureStatusCodes.push(statusCode)
+    }
   }
 
   response.status(201).json({
@@ -233,6 +250,7 @@ router.post('/', async (request, response) => {
     pushAttempted,
     pushSent,
     pushFailed,
+    pushFailureStatusCodes,
   })
 })
 

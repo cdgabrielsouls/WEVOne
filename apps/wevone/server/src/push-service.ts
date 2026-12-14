@@ -20,13 +20,16 @@ export async function sendPushToUser(
   userId: string,
   payload: { title: string; message: string; url?: string; tag?: string },
 ) {
-  if (!pushEnabled) return { enabled: false, attempted: 0, sent: 0, failed: 0, removed: 0 }
+  if (!pushEnabled) {
+    return { enabled: false, attempted: 0, sent: 0, failed: 0, failureStatusCodes: [], removed: 0 }
+  }
 
   const subscriptions = await prisma.pushSubscription.findMany({
     where: { userId },
   })
   let sent = 0
   let failed = 0
+  const failureStatusCodes: number[] = []
   let removed = 0
 
   for (const subscription of subscriptions) {
@@ -61,9 +64,17 @@ export async function sendPushToUser(
         removed += 1
       } else {
         failed += 1
+        if (typeof statusCode === 'number') failureStatusCodes.push(statusCode)
         console.error('Web Push delivery failed.', error)
       }
     }
   }
-  return { enabled: true, attempted: subscriptions.length, sent, failed, removed }
+  return {
+    enabled: true,
+    attempted: subscriptions.length,
+    sent,
+    failed,
+    failureStatusCodes,
+    removed,
+  }
 }

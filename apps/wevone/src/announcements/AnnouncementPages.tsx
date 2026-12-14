@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Bell, Check, CircleAlert, Megaphone, Pin, Trash2 } from 'lucide-react'
+import axios from 'axios'
 import { api, getApiErrorMessage } from '../auth/api'
 import { LoadingState } from '../components/LoadingState'
 import './announcements.css'
@@ -103,12 +104,20 @@ export function NotificationsPage() {
   const [pushMessage, setPushMessage] = useState('')
   const [pushBusy, setPushBusy] = useState(false)
   const [testPushBusy, setTestPushBusy] = useState(false)
+  const [pushSubscribed, setPushSubscribed] = useState(false)
+  const [forceResubscribe, setForceResubscribe] = useState(false)
 
   function urlBase64ToUint8Array(base64String: string) {
     const padding = '='.repeat((4 - (base64String.length % 4)) % 4)
     const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/')
     const raw = window.atob(base64)
     return Uint8Array.from([...raw].map((character) => character.charCodeAt(0)))
+  }
+
+  function hasMatchingApplicationServerKey(currentKey: ArrayBuffer | null, expectedKey: Uint8Array) {
+    if (!currentKey || currentKey.byteLength !== expectedKey.byteLength) return false
+    const currentBytes = new Uint8Array(currentKey)
+    return expectedKey.every((byte, index) => byte === currentBytes[index])
   }
 
   async function enablePush() {
@@ -128,11 +137,21 @@ export function NotificationsPage() {
         throw new Error('Web Push has not been configured by the HOA. In-app notifications will still work.')
       }
       const registration = await navigator.serviceWorker.ready
+      const applicationServerKey = urlBase64ToUint8Array(keyResponse.data.publicKey)
       let subscription = await registration.pushManager.getSubscription()
+      if (subscription && (forceResubscribe || !hasMatchingApplicationServerKey(
+        subscription.options.applicationServerKey,
+        applicationServerKey,
+      ))) {
+        const oldEndpoint = subscription.endpoint
+        await subscription.unsubscribe()
+        await api.delete('/announcements/push/subscribe', { data: { endpoint: oldEndpoint } })
+        subscription = null
+      }
       if (!subscription) {
         subscription = await registration.pushManager.subscribe({
           userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(keyResponse.data.publicKey).buffer,
+          applicationServerKey: applicationServerKey.buffer,
         })
       }
       const subscriptionJson = subscription.toJSON()
@@ -143,7 +162,9 @@ export function NotificationsPage() {
           auth: subscriptionJson.keys?.auth,
         },
       })
-      setPushMessage('Web Push is enabled on this browser.')
+      setPushSubscribed(true)
+      setForceResubscribe(false)
+      setPushMessage('Phone notifications are enabled on this device.')
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : getApiErrorMessage(requestError))
     } finally {
@@ -159,6 +180,10 @@ export function NotificationsPage() {
       const { data } = await api.post<{ sent: number }>('/announcements/push/test')
       setPushMessage(`Test push sent to ${data.sent} subscription${data.sent === 1 ? '' : 's'}. Check your phone notification banner.`)
     } catch (requestError) {
+      setPushSubscribed(false)
+      if (axios.isAxiosError(requestError) && requestError.response?.status === 410) {
+        setForceResubscribe(true)
+      }
       setError(getApiErrorMessage(requestError))
     } finally {
       setTestPushBusy(false)
@@ -180,6 +205,25 @@ export function NotificationsPage() {
 
   useEffect(() => {
     void loadNotifications()
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    async function checkSubscription() {
+      if (
+        typeof Notification === 'undefined'
+        || Notification.permission !== 'granted'
+        || !('serviceWorker' in navigator)
+        || !('PushManager' in window)
+      ) return
+      const registration = await navigator.serviceWorker.ready
+      const subscription = await registration.pushManager.getSubscription()
+      if (active && subscription) setPushSubscribed(true)
+    }
+    void checkSubscription().catch((requestError: unknown) => {
+      console.error('Could not check the browser push subscription.', requestError)
+    })
+    return () => { active = false }
   }, [])
 
   async function markRead(notificationId?: string) {
@@ -207,9 +251,11 @@ export function NotificationsPage() {
     >
       {error && <div className="announcement-feedback is-error" role="alert"><CircleAlert size={18} />{error}</div>}
       {pushMessage && <div className="announcement-feedback" role="status"><Check size={18} />{pushMessage}</div>}
-      <button className="button button-outline announcement-mark-all" disabled={pushBusy} onClick={() => void enablePush()} type="button">
-        <Bell size={17} /> {pushBusy ? 'Enabling…' : 'Enable browser notifications'}
-      </button>
+      {!pushSubscribed && (
+        <button className="button button-outline announcement-mark-all" disabled={pushBusy} onClick={() => void enablePush()} type="button">
+          <Bell size={17} /> {pushBusy ? 'Setting up…' : 'Set up phone notifications'}
+        </button>
+      )}
       <button className="button button-outline announcement-mark-all" disabled={testPushBusy} onClick={() => void sendTestPush()} type="button">
         <Bell size={17} /> {testPushBusy ? 'Sending test…' : 'Send test notification'}
       </button>
@@ -284,6 +330,7 @@ export function AnnouncementManagerPage() {
         pushAttempted: number
         pushSent: number
         pushFailed: number
+        pushFailureStatusCodes: number[]
       }>('/announcements', { title, body, category, isPinned })
       setTitle('')
       setBody('')
@@ -294,7 +341,7 @@ export function AnnouncementManagerPage() {
         : data.pushAttempted === 0
           ? 'No resident devices are subscribed to push yet.'
           : data.pushFailed > 0
-            ? `${data.pushSent} of ${data.pushAttempted} push notifications sent; ${data.pushFailed} failed.`
+            ? `${data.pushSent} of ${data.pushAttempted} push notifications sent; ${data.pushFailed} failed (HTTP ${data.pushFailureStatusCodes.join(', ') || 'unknown'}).`
             : `${data.pushSent} push notification${data.pushSent === 1 ? '' : 's'} sent.`
       setMessage(`Announcement posted. Active residents received an in-app notification. ${pushSummary}`)
       await load()
