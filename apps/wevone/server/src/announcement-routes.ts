@@ -125,6 +125,28 @@ router.get('/push/public-key', requireAuth, requirePasswordUpdated, async (_requ
   response.json({ publicKey })
 })
 
+router.post('/push/test', requireAuth, requirePasswordUpdated, async (request, response) => {
+  const result = await sendPushToUser(request.authUser!.id, {
+    title: 'WEVOne test notification',
+    message: 'Push notifications are working on this device.',
+    url: '/notifications',
+    tag: 'wevone-push-test',
+  })
+  if (!result.enabled) {
+    response.status(503).json({ error: 'Web Push is not configured on the server.' })
+    return
+  }
+  if (result.attempted === 0) {
+    response.status(409).json({ error: 'This account has no saved push subscription. Enable browser notifications on this device first.' })
+    return
+  }
+  if (result.sent === 0) {
+    response.status(502).json({ error: 'The push service could not deliver a test notification. Check the API logs for the delivery error.' })
+    return
+  }
+  response.json({ sent: result.sent })
+})
+
 router.use(requireAuth, requirePasswordUpdated, requireRole('ADMIN'))
 
 router.get('/manage', async (_request, response) => {
@@ -190,6 +212,9 @@ router.post('/', async (request, response) => {
   })
 
   let pushSent = 0
+  let pushAttempted = 0
+  let pushFailed = 0
+  let pushEnabled = true
   for (const resident of announcement.residents) {
     const result = await sendPushToUser(resident.id, {
       title: parsed.data.title,
@@ -197,9 +222,18 @@ router.post('/', async (request, response) => {
       url: '/announcements',
     })
     pushSent += result.sent
+    pushAttempted += result.attempted
+    pushFailed += result.failed
+    pushEnabled = pushEnabled && result.enabled
   }
 
-  response.status(201).json({ announcement: announcement.created, pushSent })
+  response.status(201).json({
+    announcement: announcement.created,
+    pushEnabled,
+    pushAttempted,
+    pushSent,
+    pushFailed,
+  })
 })
 
 router.put('/:announcementId', async (request, response) => {

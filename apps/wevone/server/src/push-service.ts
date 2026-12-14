@@ -18,14 +18,15 @@ export function getVapidPublicKey() {
 
 export async function sendPushToUser(
   userId: string,
-  payload: { title: string; message: string; url?: string },
+  payload: { title: string; message: string; url?: string; tag?: string },
 ) {
-  if (!pushEnabled) return { sent: 0, removed: 0 }
+  if (!pushEnabled) return { enabled: false, attempted: 0, sent: 0, failed: 0, removed: 0 }
 
   const subscriptions = await prisma.pushSubscription.findMany({
     where: { userId },
   })
   let sent = 0
+  let failed = 0
   let removed = 0
 
   for (const subscription of subscriptions) {
@@ -43,6 +44,7 @@ export async function sendPushToUser(
           title: payload.title,
           body: payload.message,
           url: payload.url ?? '/portal',
+          tag: payload.tag,
         }),
       )
       sent += 1
@@ -58,9 +60,10 @@ export async function sendPushToUser(
         })
         removed += 1
       } else {
+        failed += 1
         console.error('Web Push delivery failed.', error)
       }
     }
   }
-  return { sent, removed }
+  return { enabled: true, attempted: subscriptions.length, sent, failed, removed }
 }

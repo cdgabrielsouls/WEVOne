@@ -102,6 +102,7 @@ export function NotificationsPage() {
   const [marking, setMarking] = useState(false)
   const [pushMessage, setPushMessage] = useState('')
   const [pushBusy, setPushBusy] = useState(false)
+  const [testPushBusy, setTestPushBusy] = useState(false)
 
   function urlBase64ToUint8Array(base64String: string) {
     const padding = '='.repeat((4 - (base64String.length % 4)) % 4)
@@ -150,6 +151,20 @@ export function NotificationsPage() {
     }
   }
 
+  async function sendTestPush() {
+    setTestPushBusy(true)
+    setPushMessage('')
+    setError('')
+    try {
+      const { data } = await api.post<{ sent: number }>('/announcements/push/test')
+      setPushMessage(`Test push sent to ${data.sent} subscription${data.sent === 1 ? '' : 's'}. Check your phone notification banner.`)
+    } catch (requestError) {
+      setError(getApiErrorMessage(requestError))
+    } finally {
+      setTestPushBusy(false)
+    }
+  }
+
   async function loadNotifications() {
     setLoading(true)
     setError('')
@@ -194,6 +209,9 @@ export function NotificationsPage() {
       {pushMessage && <div className="announcement-feedback" role="status"><Check size={18} />{pushMessage}</div>}
       <button className="button button-outline announcement-mark-all" disabled={pushBusy} onClick={() => void enablePush()} type="button">
         <Bell size={17} /> {pushBusy ? 'Enabling…' : 'Enable browser notifications'}
+      </button>
+      <button className="button button-outline announcement-mark-all" disabled={testPushBusy} onClick={() => void sendTestPush()} type="button">
+        <Bell size={17} /> {testPushBusy ? 'Sending test…' : 'Send test notification'}
       </button>
       {!loading && notifications.some((notification) => !notification.isRead) && (
         <button className="button button-outline announcement-mark-all" disabled={marking} onClick={() => void markRead()} type="button">
@@ -261,12 +279,24 @@ export function AnnouncementManagerPage() {
     setError('')
     setMessage('')
     try {
-      const { data } = await api.post<{ pushSent: number }>('/announcements', { title, body, category, isPinned })
+      const { data } = await api.post<{
+        pushEnabled: boolean
+        pushAttempted: number
+        pushSent: number
+        pushFailed: number
+      }>('/announcements', { title, body, category, isPinned })
       setTitle('')
       setBody('')
       setCategory('GENERAL')
       setIsPinned(false)
-      setMessage(`Announcement posted. Active residents received an in-app notification; ${data.pushSent} push notification${data.pushSent === 1 ? '' : 's'} sent.`)
+      const pushSummary = !data.pushEnabled
+        ? 'Server push is not configured.'
+        : data.pushAttempted === 0
+          ? 'No resident devices are subscribed to push yet.'
+          : data.pushFailed > 0
+            ? `${data.pushSent} of ${data.pushAttempted} push notifications sent; ${data.pushFailed} failed.`
+            : `${data.pushSent} push notification${data.pushSent === 1 ? '' : 's'} sent.`
+      setMessage(`Announcement posted. Active residents received an in-app notification. ${pushSummary}`)
       await load()
     } catch (requestError) {
       setError(getApiErrorMessage(requestError))
