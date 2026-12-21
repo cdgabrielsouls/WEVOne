@@ -3,9 +3,10 @@
 @tailwind utilities;
 
 :root {
-  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
-  color: #16261f;
-  background: #f5f8f6;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #000000;
+  background: #f2f2f7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -13,19 +14,24 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
+  /* Apple HIG-inspired tokens. The community green stays as the app tint. */
   --color-primary: #368c17;
   --color-primary-hover: #2d7414;
-  --color-primary-tint: #edf5e9;
-  --color-accent-blue: #2f67a1;
-  --color-accent-blue-tint: #e9f1fb;
-  --color-accent-coral: #b83c30;
-  --color-accent-coral-tint: #fff0ed;
-  --color-brown: #765033;
-  --color-brown-tint: #f4eee6;
-  --color-ink: #16261f;
-  --color-muted: #6b7280;
-  --color-surface: #f5f8f6;
-  --color-border: #e5ece7;
+  --color-primary-tint: #e8f3ec;
+  --color-accent-blue: #007aff;
+  --color-accent-blue-tint: #e8f0fe;
+  --color-accent-coral: #ff3b30;
+  --color-accent-coral-tint: #ffedec;
+  --color-brown: #8a6d3b;
+  --color-brown-tint: #f5efe4;
+  --color-ink: #000000;
+  --color-muted: rgba(60, 60, 67, 0.6);
+  --color-surface: #f2f2f7;
+  --color-border: rgba(60, 60, 67, 0.12);
+  --color-card: #ffffff;
+  --color-fill: rgba(120, 120, 128, 0.12);
+  --color-fill-hover: rgba(120, 120, 128, 0.18);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
 }
 
 * {
@@ -35,13 +41,15 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  touch-action: manipulation;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #f5f8f6;
+  color: var(--color-ink);
+  background: var(--color-surface);
 }
 
 button,
@@ -65,15 +73,26 @@ a {
   text-decoration: none;
 }
 
+@media (max-width: 680px) {
+  html :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
+    font-size: 16px;
+  }
+}
+
+/* SF Symbols-like weight for the outline icon set used across the app. */
+svg.lucide {
+  stroke-width: 1.7;
+}
+
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #8bb99c;
-  outline-offset: 3px;
+  outline: 3px solid rgb(0 122 255 / 45%);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: #e8f3ec;
-  color: #214f39;
+  background: rgb(0 122 255 / 22%);
+  color: #000000;
 }
 
 @media (prefers-reduced-motion: reduce) {

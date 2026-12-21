@@ -7,6 +7,7 @@ import {
 import axios from 'axios'
 import { api, getApiErrorMessage, type AuthUser } from './api'
 import { AuthContext, type AuthStatus } from './auth-context'
+import { clearOfflineDeadlineSchedule } from '../notifications/offline-deadlines'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null)
@@ -71,16 +72,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const logout = useCallback(async () => {
+    const userId = user?.id
     try {
       await api.post('/auth/logout')
       setAuthError(null)
     } catch (error) {
       setAuthError(getApiErrorMessage(error))
     } finally {
+      if (userId) clearOfflineDeadlineSchedule(userId)
       setUser(null)
       setStatus('ready')
     }
-  }, [])
+  }, [user?.id])
 
   return (
     <AuthContext.Provider

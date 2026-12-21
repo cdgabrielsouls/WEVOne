@@ -2,7 +2,9 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   Bell,
+  BellRing,
   Check,
+  Clock,
   CreditCard,
   FileText,
   FileBarChart,
@@ -11,7 +13,9 @@ import {
   Leaf,
   LogOut,
   MapPinned,
+  Megaphone,
   MessageSquareText,
+  PartyPopper,
   ReceiptText,
   MapPin,
   ScrollText,
@@ -23,6 +27,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
+import { Capacitor } from '@capacitor/core'
 import { AnimatePresence, motion, Reorder, useReducedMotion } from 'framer-motion'
 import {
   BrowserRouter,
@@ -39,6 +44,7 @@ import { useAuth } from './auth/useAuth'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { LoadingState } from './components/LoadingState'
 import { FullScreenLandingCarousel } from './components/FullScreenLandingCarousel'
+import { OfflineDeadlineRuntime } from './notifications/OfflineDeadlineRuntime'
 import './admin/admin.css'
 import './App.css'
 
@@ -146,7 +152,8 @@ function loadResidentBottomTabs() {
 }
 
 function isIOSDevice() {
-  return /iPhone|iPad|iPod/i.test(navigator.userAgent)
+  return Capacitor.getPlatform() === 'ios'
+    || /iPhone|iPad|iPod/i.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 }
 
@@ -236,32 +243,47 @@ function Header() {
     error: string
   } | null>(null)
   const { user, logout } = useAuth()
-  const userId = user?.id
+  const userId = user?.id ?? ''
 
   useEffect(() => {
     if (!userId) return
     let active = true
-    api.get<{ notifications: HeaderNotification[]; unreadCount: number }>('/announcements/notifications/mine')
-      .then(({ data }) => {
-        if (!active) return
-        setNotificationState({
-          userId,
-          notifications: data.notifications,
-          unreadCount: data.unreadCount,
-          error: '',
-        })
-      })
-      .catch((error: unknown) => {
+    async function loadNotifications() {
+      try {
+        const { data } = await api.get<{ notifications: HeaderNotification[]; unreadCount: number }>('/announcements/notifications/mine')
         if (active) {
           setNotificationState({
             userId,
-            notifications: [],
-            unreadCount: 0,
-            error: getApiErrorMessage(error),
+            notifications: data.notifications,
+            unreadCount: data.unreadCount,
+            error: '',
           })
         }
-      })
-    return () => { active = false }
+      } catch (error) {
+        if (!active) return
+        setNotificationState({
+          userId,
+          notifications: [],
+          unreadCount: 0,
+          error: getApiErrorMessage(error),
+        })
+      }
+    }
+    const refresh = () => {
+      if (document.visibilityState === 'visible') void loadNotifications()
+    }
+    const interval = window.setInterval(refresh, 30_000)
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    window.addEventListener('wevone:notifications-updated', refresh)
+    void loadNotifications()
+    return () => {
+      active = false
+      window.clearInterval(interval)
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+      window.removeEventListener('wevone:notifications-updated', refresh)
+    }
   }, [userId])
 
   const activeNotificationState = userId && notificationState?.userId === userId
@@ -693,17 +715,15 @@ function LandingCarousel() {
           <div className="landing-feature-phone landing-announcement-phone">
             <div className="landing-feature-notch" />
             <strong className="landing-feature-heading">Announcements</strong>
+            <div className="landing-announcement-row"><i><Megaphone size={15} /></i><div><em>PINNED MAINTENANCE</em><b>Water service notice</b><small>Dec 9, 2026</small></div></div>
             <div className="landing-announcement-row">
-              <i>📣</i><div><em>PINNED MAINTENANCE</em><b>Water service notice</b><small>Dec 9, 2026</small></div>
+              <i className="sand"><PartyPopper size={15} /></i><div><em>EVENT</em><b>Community clean-up</b><small>Dec 9, 2026</small></div>
             </div>
             <div className="landing-announcement-row">
-              <i className="sand">🎉</i><div><em>EVENT</em><b>Community clean-up</b><small>Dec 9, 2026</small></div>
-            </div>
-            <div className="landing-announcement-row">
-              <i className="mint">🕘</i><div><em>GENERAL</em><b>HOA office hours</b><small>Dec 9, 2026</small></div>
+              <i className="mint"><Clock size={15} /></i><div><em>GENERAL</em><b>HOA office hours</b><small>Dec 9, 2026</small></div>
             </div>
           </div>
-          <div className="landing-feature-bubble">🔔 3 new updates</div>
+          <div className="landing-feature-bubble"><BellRing size={14} /> 3 new updates</div>
           <img alt="" aria-hidden="true" className="landing-carousel-cat landing-cat-announcement" src="/wevone-cat-pose.webp" />
         </article>
 
@@ -741,7 +761,7 @@ function LandingCarousel() {
               </div>
             ))}
           </div>
-          <div className="landing-feature-bubble landing-record-bubble">🧾 Receipt saved</div>
+          <div className="landing-feature-bubble landing-record-bubble"><ReceiptText size={14} /> Receipt saved</div>
           <img alt="" aria-hidden="true" className="landing-carousel-cat landing-cat-records" src="/wevone-cat-pose.webp" />
         </article>
 
@@ -847,7 +867,7 @@ function HomePage() {
               <p>See the itemized bill and due date on your dashboard.</p>
             </article>
             <article className="step-card">
-v              <span aria-hidden="true" className="step-icon currency-mark">₱</span>
+            <span aria-hidden="true" className="step-icon currency-mark">₱</span>
               <h3>3. Pay and relax</h3>
               <p>Pay online and your receipt is saved automatically.</p>
             </article>
@@ -1095,6 +1115,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <OfflineDeadlineRuntime />
         <AppFrame />
       </AuthProvider>
     </BrowserRouter>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bell, Check, CircleAlert, Megaphone, Pin, Trash2 } from 'lucide-react'
+import { Bell, Check, CircleAlert, Megaphone, Pin, RefreshCw, Trash2 } from 'lucide-react'
 import axios from 'axios'
 import { api, getApiErrorMessage } from '../auth/api'
 import { LoadingState } from '../components/LoadingState'
@@ -128,8 +128,9 @@ export function NotificationsPage() {
       : await Notification.requestPermission()
     if (permission !== 'granted') throw new Error('Notification permission was not granted.')
 
+    window.dispatchEvent(new Event('wevone:offline-deadline-cache-updated'))
     const { data: keyData } = await api.get<{ publicKey: string | null }>('/announcements/push/public-key')
-    if (!keyData.publicKey) throw new Error('Web Push has not been configured by the HOA.')
+    if (!keyData.publicKey) throw new Error('Online push is not configured on the server yet.')
 
     const registration = await navigator.serviceWorker.ready
     const applicationServerKey = urlBase64ToUint8Array(keyData.publicKey)
@@ -173,7 +174,7 @@ export function NotificationsPage() {
       if (axios.isAxiosError(requestError) && requestError.response?.status === 410) {
         setForceResubscribe(true)
       }
-      setError(getApiErrorMessage(requestError))
+      setError(requestError instanceof Error ? requestError.message : getApiErrorMessage(requestError))
     } finally {
       setTestPushBusy(false)
     }
@@ -225,6 +226,7 @@ export function NotificationsPage() {
       } else {
         setNotifications((current) => current.map((item) => ({ ...item, isRead: true })))
       }
+      window.dispatchEvent(new Event('wevone:notifications-updated'))
     } catch (requestError) {
       setError(getApiErrorMessage(requestError))
     } finally {
@@ -236,12 +238,15 @@ export function NotificationsPage() {
     <Frame
       eyebrow="ACCOUNT"
       title="Notifications."
-      description="Review payment confirmations, bill notices, and community updates."
+      description="Review community updates and concern status changes. On-device deadline reminders can also appear offline when this PWA is open or reopened."
     >
       {error && <div className="announcement-feedback is-error" role="alert"><CircleAlert size={18} />{error}</div>}
       {pushMessage && <div className="announcement-feedback" role="status"><Check size={18} />{pushMessage}</div>}
       <button className="button button-outline announcement-mark-all" disabled={testPushBusy} onClick={() => void sendTestPush()} type="button">
         <Bell size={17} /> {testPushBusy ? 'Setting up & testing…' : pushSubscribed ? 'Send test notification' : 'Set up & test phone notifications'}
+      </button>
+      <button className="button button-outline announcement-mark-all" disabled={loading} onClick={() => void loadNotifications()} type="button">
+        <RefreshCw size={16} /> Refresh notifications
       </button>
       {!loading && notifications.some((notification) => !notification.isRead) && (
         <button className="button button-outline announcement-mark-all" disabled={marking} onClick={() => void markRead()} type="button">

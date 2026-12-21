@@ -6,6 +6,7 @@ self.addEventListener('push', (event) => {
     title: 'WEVOne',
     body: 'You have a new community update.',
     url: '/portal',
+    tag: undefined,
   }
   if (event.data) {
     try {
@@ -19,6 +20,8 @@ self.addEventListener('push', (event) => {
       body: payload.body,
       icon: '/wevone-cat-mascot.png',
       badge: '/wevone-cat-mascot.png',
+      tag: payload.tag,
+      renotify: false,
       data: { url: payload.url },
     }),
   )
@@ -26,7 +29,7 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
-  const targetUrl = event.notification.data?.url || '/portal'
+  const targetUrl = new URL(event.notification.data?.url || '/portal', self.location.origin).href
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
       for (const client of clients) {

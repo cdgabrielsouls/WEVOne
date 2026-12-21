@@ -67,5 +67,6 @@ describe('Phase 7 role and payment guards', () => {
     expect(daysUntilDueDate(new Date('2026-12-17T00:00:00.000Z'), today)).toBe(7)
     expect(daysUntilDueDate(new Date('2026-12-13T00:00:00.000Z'), today)).toBe(3)
     expect(daysUntilDueDate(new Date('2026-12-11T00:00:00.000Z'), today)).toBe(1)
+    expect(daysUntilDueDate(new Date('2026-12-10T00:00:00.000Z'), today)).toBe(0)
   })
 })

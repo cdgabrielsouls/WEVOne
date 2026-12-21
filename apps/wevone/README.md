@@ -27,12 +27,12 @@ only, set `DEMO_REGISTRATION_ENABLED=true` in `.env` to skip email verification;
 applications still need admin approval. This bypass is disabled in production.
 Restart the API after changing `.env`.
 
-The free demo deployment can temporarily accept applications without email
-verification when SMTP is unavailable and `ALLOW_UNVERIFIED_REGISTRATION=true`.
-Each such application must include proof documents and stays pending until the
-HOA confirms the applicant's identity and email. Decision emails remain
-unavailable until SMTP is configured. Set the flag to `false` or configure SMTP
-to require email verification again.
+The free demo deployment temporarily allows applications without email
+verification when SMTP is unavailable. Each such application must include proof
+documents and remains pending until the HOA manually confirms the applicant’s
+identity and email. No approval/rejection email can be delivered until SMTP is
+configured. Set `ALLOW_UNVERIFIED_REGISTRATION=false` to require email
+verification again; configuring SMTP also automatically restores verification.
 
 The SQLite database is stored at `server/prisma/dev.db`. The seed script prints
 the demo credentials and one-time activation codes in the terminal. Rerunning
@@ -77,8 +77,8 @@ seed.
   Only approved applications become resident accounts and can sign in.
 - If SMTP is unavailable and `ALLOW_UNVERIFIED_REGISTRATION=true`, applicants
   can submit without email verification only with at least one proof document.
-  The admin review page flags unverified emails and requires confirmation before
-  approval. This option is disabled by default.
+  The admin review page flags unverified emails and requires explicit
+  confirmation before approval. This option is disabled by default.
 - House numbers are exactly eight digits (for example, `12345678`). A unique
   database reservation prevents duplicate pending applications, and the
   household constraint prevents more than one account per house.
@@ -128,6 +128,22 @@ npm run typecheck:server
 npm run db:studio
 ```
 
+## Android and iOS apps
+
+Capacitor packages the WEVOne web client in native Android and iOS projects.
+The native apps load the production site configured in `capacitor.config.ts`,
+so API requests and cookie-based sign-in continue to use the same origin.
+
+- Android builds require Android Studio and its Android SDK. Run
+  `npm run android:build` to build a debug APK; open the native project with
+  `npx cap open android`.
+- iOS builds require macOS with Xcode installed. Run `npm run ios:sync` to
+  build the web client and sync the iOS project, then `npm run ios:open` to
+  open it in Xcode. Select a simulator or signing team there to run or archive
+  the app. `npm run ios:run` syncs and starts a selected simulator/device.
+- After changing the web app, run the matching `android:sync` or `ios:sync`
+  command before building or running the native app.
+
 ## Phase 4 behavior
 
 - Residents can review their household monthly dues and successful payment
@@ -174,7 +190,8 @@ npm run db:studio
 - Administrators can create, list, update, and delete announcements.
   Creating an announcement adds one in-app notification for each active resident
   and writes an audit log entry.
-- Browser push notifications are optional. Generate VAPID keys with
+- Browser push notifications for announcements, concern status changes, and
+  server-side bill reminders are optional. Generate VAPID keys with
   `npx web-push generate-vapid-keys`, then set `VAPID_PUBLIC_KEY`,
   `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` in `.env`. Residents can enable push
   from the Notifications page when keys are configured.
@@ -183,11 +200,16 @@ npm run db:studio
   register Web Push. Set `WEVONE_LAN_PUSH=true` to enable the PWA service worker
   during Vite development; keep VAPID private keys on the API only.
 - The API checks unpaid monthly dues hourly and sends reminders 7, 3, and 1 day
-  before their due date. Residents who enable Web Push receive these reminders
-  as push notifications; all reminders are also stored in-app.
+  before their due date and on the due date. These reminders are stored in-app
+  and sent as browser push when configured.
+- After a resident enables browser notifications, WEVOne caches outstanding bill
+  due dates on that device. The installed PWA checks them locally, including
+  when it is reopened offline; it can’t guarantee an alert while fully closed
+  and offline. Local alerts use the last successfully synced bill status.
 - Residents can submit concerns privately to the HOA. Staff and administrators
-  can review submissions, update their status, and administrators can export
-  them for operational reporting.
+  can review submissions, update their status, and residents receive an in-app
+  notification and browser push for each status change. Administrators can
+  export concerns for operational reporting.
 - Invalid or expired push subscriptions are removed when the provider returns
   404 or 410. If VAPID keys are absent, in-app notifications still work normally.
 
@@ -265,7 +287,8 @@ but do not preserve other application data.
 On iPhone/iPad, publish the site over HTTPS, open it in Safari, use Share >
 Add to Home Screen, launch the installed WEVOne app, sign in, and enable browser
 notifications from the Notifications page. Accept the iOS permission prompt.
-The API must remain running for hourly payment reminders; residents must enable
-push on each device/browser that should receive them. Admin announcements can
-also send push notifications to subscribed residents.
+The API must remain running for server-side reminders and online push; residents
+must enable notifications on each device/browser. On-device deadline reminders
+work offline while the installed PWA is open or reopened, using the last bill
+status synced on that device.
 

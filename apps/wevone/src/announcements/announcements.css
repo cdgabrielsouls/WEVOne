@@ -6,10 +6,10 @@
 .announcement-card,
 .notification-card,
 .manager-card {
-  border: 1px solid #e8ece7;
+  border: 0;
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 8px 26px rgb(34 51 39 / 4%);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
 }
 
 .announcement-list,
@@ -39,8 +39,8 @@
   gap: 0.35rem;
   border-radius: 999px;
   padding: 0.25rem 0.62rem;
-  color: #2f6b4f;
-  background: #e8f3ec;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
   font-size: 0.68rem;
   font-weight: 750;
   text-transform: capitalize;
@@ -48,14 +48,14 @@
 
 .announcement-pinned {
   color: #7a5c45;
-  background: #f4eee8;
+  background: var(--color-brown-tint);
 }
 
 .announcement-card h2,
 .notification-card h2,
 .manager-card h2 {
   margin: 0 0 0.5rem;
-  color: #26382c;
+  color: var(--color-ink);
   font-size: 1.05rem;
   font-weight: 800;
 }
@@ -64,14 +64,14 @@
 .notification-card p,
 .manager-card p {
   margin: 0 0 0.75rem;
-  color: #69756d;
+  color: var(--color-muted);
   line-height: 1.65;
   white-space: pre-wrap;
 }
 
 .announcement-card time,
 .notification-card time {
-  color: #879087;
+  color: var(--color-muted);
   font-size: 0.76rem;
 }
 
@@ -82,7 +82,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  color: #748078;
+  color: var(--color-muted);
   text-align: center;
 }
 
@@ -103,16 +103,16 @@
   align-items: center;
   gap: 0.6rem;
   margin: 0 0 1rem;
-  border: 1px solid #dfece2;
+  border: 1px solid var(--color-primary-tint);
   border-radius: 12px;
   padding: 0.8rem 1rem;
-  color: #2f6b4f;
-  background: #f3faf4;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
   font-size: 0.85rem;
 }
 
 .announcement-feedback.is-error {
-  border-color: #f0d8d5;
+  border-color: var(--color-accent-coral-tint);
   color: #933f37;
   background: #fff7f6;
 }
@@ -131,12 +131,12 @@
 }
 
 .notification-card.is-unread {
-  border-left: 4px solid #2f6b4f;
+  border-left: 4px solid var(--color-primary);
 }
 
 .notification-card .notification-type {
   margin-bottom: 0.55rem;
-  background: #f2f5f1;
+  background: var(--color-fill);
   color: #667268;
 }
 
@@ -156,7 +156,7 @@
 .announcement-form label {
   display: grid;
   gap: 0.4rem;
-  color: #57645b;
+  color: var(--color-muted);
   font-size: 0.8rem;
   font-weight: 650;
 }
@@ -165,7 +165,7 @@
 .announcement-form select,
 .announcement-form textarea {
   width: 100%;
-  border: 1px solid #dfe5df;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 0.65rem 0.7rem;
   color: #29392f;

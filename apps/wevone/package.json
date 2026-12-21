@@ -7,7 +7,12 @@
     "dev": "vite --host 127.0.0.1",
     "dev:server": "node server/src/index.ts",
     "build": "npm run db:generate && tsc -b && NODE_ENV=production vite build",
-    "lint": "oxlint",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "ios:sync": "npm run build && npx cap sync ios",
+    "ios:open": "npx cap open ios",
+    "ios:run": "npm run ios:sync && npx cap run ios",
+    "lint": "oxlint --ignore-pattern 'android/**' --ignore-pattern 'ios/**'",
     "preview": "vite preview",
     "db:generate": "prisma generate --schema server/prisma/schema.prisma",
     "db:migrate": "prisma migrate dev --schema server/prisma/schema.prisma",
@@ -18,6 +23,9 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
     "@hookform/resolvers": "^7.0.12",
     "@prisma/client": "^6.19.3",
     "axios": "^1.22.0",
@@ -42,6 +50,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",

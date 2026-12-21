@@ -7,6 +7,7 @@ import {
   requireRole,
 } from './auth-middleware.ts'
 import { prisma } from './prisma.ts'
+import { sendPushToUser } from './push-service.ts'
 
 const router = Router()
 
@@ -106,34 +107,90 @@ router.patch('/:concernId/status', requireRole('ADMIN', 'STAFF'), async (request
     return
   }
 
-  const concern = await prisma.concern.update({
-    where: { id: concernId },
-    data: { status: parsed.data.status },
-    select: { id: true, status: true, updatedAt: true },
-  }).catch((error: unknown) => {
-    if (
-      typeof error === 'object'
-      && error !== null
-      && 'code' in error
-      && error.code === 'P2025'
-    ) return null
-    throw error
+  const result = await prisma.$transaction(async (transaction) => {
+    const existing = await transaction.concern.findUnique({
+      where: { id: concernId },
+      select: { id: true, userId: true, subject: true, status: true },
+    })
+    if (!existing) return null
+    if (existing.status === parsed.data.status) {
+      const concern = await transaction.concern.update({
+        where: { id: concernId },
+        data: { status: parsed.data.status },
+        select: { id: true, status: true, updatedAt: true },
+      })
+      await transaction.auditLog.create({
+        data: {
+          userId: request.authUser!.id,
+          action: 'CONCERN_STATUS_UPDATED',
+          entity: 'Concern',
+          entityId: concern.id,
+        },
+      })
+      return {
+        concern,
+        recipientId: existing.userId,
+        subject: existing.subject,
+        changed: false,
+      }
+    }
+
+    const concern = await transaction.concern.update({
+      where: { id: concernId },
+      data: { status: parsed.data.status },
+      select: { id: true, status: true, updatedAt: true },
+    })
+    const statusLabel = parsed.data.status.replace('_', ' ').toLowerCase()
+    const title = `Concern status · ${existing.id}`
+    const message = `The status of your concern "${existing.subject}" is now ${statusLabel}.`
+    await transaction.notification.upsert({
+      where: {
+        userId_title: {
+          userId: existing.userId,
+          title,
+        },
+      },
+      update: { type: 'CONCERN_STATUS', message, isRead: false },
+      create: {
+        userId: existing.userId,
+        type: 'CONCERN_STATUS',
+        title,
+        message,
+      },
+    })
+    await transaction.auditLog.create({
+      data: {
+        userId: request.authUser!.id,
+        action: 'CONCERN_STATUS_UPDATED',
+        entity: 'Concern',
+        entityId: concern.id,
+      },
+    })
+    return {
+      concern,
+      recipientId: existing.userId,
+      subject: existing.subject,
+      changed: true,
+    }
   })
 
-  if (!concern) {
+  if (!result) {
     response.status(404).json({ error: 'Concern not found.' })
     return
   }
 
-  await prisma.auditLog.create({
-    data: {
-      userId: request.authUser!.id,
-      action: 'CONCERN_STATUS_UPDATED',
-      entity: 'Concern',
-      entityId: concern.id,
-    },
-  })
-  response.json({ concern })
+  if (result.changed) {
+    const statusLabel = parsed.data.status.replace('_', ' ').toLowerCase()
+    await sendPushToUser(result.recipientId, {
+      title: 'Your concern was updated',
+      message: `The status of your concern "${result.subject}" is now ${statusLabel}.`,
+      url: '/concerns',
+      tag: `concern-${concernId}-${parsed.data.status}`,
+    }).catch((error: unknown) => {
+      console.error('Concern status push delivery failed.', error)
+    })
+  }
+  response.json({ concern: result.concern })
 })
 
 export default router

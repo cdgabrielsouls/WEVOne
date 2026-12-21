@@ -1,15 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap");
-
 .wev-carousel {
-  --wev-bg: #f4f7f2;
-  --wev-ink: #14201a;
-  --wev-muted: #5d6b62;
-  --wev-card: #fff;
-  --wev-line: #e3eadf;
-  --wev-green: #2f8a17;
-  --wev-green-dark: #1f6a0e;
-  --wev-mint: #e4f1de;
-  --wev-orange: #f08a24;
+  --wev-bg: #f2f2f7;
+  --wev-ink: #000000;
+  --wev-muted: rgba(60, 60, 67, 0.6);
+  --wev-card: #ffffff;
+  --wev-line: rgba(60, 60, 67, 0.12);
+  --wev-green: #368c17;
+  --wev-green-dark: #2d7414;
+  --wev-mint: #e8f3ec;
+  --wev-orange: #ff9500;
   position: fixed;
   z-index: 30;
   inset: 0;
@@ -22,16 +20,17 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
   color: var(--wev-ink);
   background: var(--wev-bg);
-  font-family: Figtree, system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .wev-carousel[data-theme="dark"] {
-  --wev-bg: #0f1712;
-  --wev-ink: #eef5ec;
-  --wev-muted: #9db0a2;
-  --wev-card: #17231b;
-  --wev-line: #243229;
-  --wev-mint: #1d3322;
+  --wev-bg: #000000;
+  --wev-ink: #ffffff;
+  --wev-muted: rgba(235, 235, 245, 0.6);
+  --wev-card: #1c1c1e;
+  --wev-line: rgba(84, 84, 88, 0.55);
+  --wev-mint: #2c3a2c;
   color-scheme: dark;
 }
 
@@ -95,7 +94,7 @@
   position: relative;
   z-index: 2;
   margin: 0;
-  font-family: "Bricolage Grotesque", Figtree, sans-serif;
+  font-family: inherit;
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -197,7 +196,7 @@
 }
 
 .wev-phone-heading {
-  font-family: "Bricolage Grotesque", Figtree, sans-serif;
+  font-family: inherit;
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -263,7 +262,7 @@
 
 .wev-amount {
   margin: 2px 0 10px;
-  font-family: "Bricolage Grotesque", Figtree, sans-serif;
+  font-family: inherit;
   font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -294,7 +293,7 @@
 }
 
 .wev-slide-stats b {
-  font-family: "Bricolage Grotesque", Figtree, sans-serif;
+  font-family: inherit;
   font-size: 28px;
 }
 

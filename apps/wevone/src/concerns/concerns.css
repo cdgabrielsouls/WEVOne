@@ -3,10 +3,10 @@
 }
 
 .concern-panel {
-  border: 1px solid #e8ece7;
+  border: 0;
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 8px 26px rgb(34 51 39 / 4%);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
 }
 
 .concern-feedback {
@@ -14,16 +14,16 @@
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 1rem;
-  border: 1px solid #cfe4d3;
+  border: 1px solid var(--color-primary-tint);
   border-radius: 12px;
   padding: 0.8rem 1rem;
-  color: #2f6b4f;
-  background: #f0f8f1;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
   font-size: 0.82rem;
 }
 
 .concern-feedback.is-error {
-  border-color: #efd6d2;
+  border-color: var(--color-accent-coral-tint);
   color: #8e3f3d;
   background: #fff7f5;
 }
@@ -38,7 +38,7 @@
 .concern-status-field {
   display: grid;
   gap: 0.45rem;
-  color: #48554a;
+  color: var(--color-ink);
   font-size: 0.78rem;
   font-weight: 650;
 }
@@ -47,10 +47,10 @@
 .concern-form textarea,
 .concern-status-field select {
   width: 100%;
-  border: 1px solid #dfe6de;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 0.75rem 0.85rem;
-  color: #354139;
+  color: var(--color-ink);
   background: #fff;
   font-size: 0.85rem;
 }
@@ -82,14 +82,14 @@
 
 .concern-list-heading h2 {
   margin: 0;
-  color: #26382c;
+  color: var(--color-ink);
   font-size: 1.2rem;
 }
 
 .concern-overline {
   display: block;
   margin-bottom: 0.35rem;
-  color: #839087;
+  color: var(--color-muted);
   font-size: 0.66rem;
   font-weight: 750;
   letter-spacing: 0.1em;
@@ -106,12 +106,12 @@
 
 .concern-card-heading h3 {
   margin: 0.5rem 0 0;
-  color: #26382c;
+  color: var(--color-ink);
   font-size: 1rem;
 }
 
 .concern-card-heading time {
-  color: #778078;
+  color: var(--color-muted);
   font-size: 0.72rem;
   white-space: nowrap;
 }
@@ -132,14 +132,14 @@
 }
 
 .concern-status.status-resolved {
-  color: #2f6b4f;
+  color: var(--color-primary);
   background: #e8f3ec;
 }
 
 .concern-author,
 .concern-message {
   margin: 0.8rem 0 0;
-  color: #657168;
+  color: var(--color-muted);
   font-size: 0.82rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -160,7 +160,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  color: #778078;
+  color: var(--color-muted);
   font-size: 0.82rem;
 }
 

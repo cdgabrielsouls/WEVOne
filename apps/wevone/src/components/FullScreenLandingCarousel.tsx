@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import {
+  BellRing,
+  Check,
+  Clock,
+  Megaphone,
+  MessageCircle,
+  PartyPopper,
+  ReceiptText,
+  Search,
+  Wrench,
+} from 'lucide-react'
 import './full-screen-landing-carousel.css'
 
 function getTheme() {
@@ -46,8 +57,8 @@ export function FullScreenLandingCarousel() {
                   <div className="wev-amount">₱1,450.00</div>
                   <div className="wev-pay">Pay now</div>
                 </div>
-                <div className="wev-row"><div className="wev-icon">🧾</div><div><b>November dues</b><small>GCash</small></div><div className="wev-row-right wev-paid">Paid</div></div>
-                <div className="wev-row"><div className="wev-icon">📣</div><div><b>Water service notice</b><small>Pinned</small></div></div>
+                <div className="wev-row"><div className="wev-icon"><ReceiptText size={15} /></div><div><b>November dues</b><small>GCash</small></div><div className="wev-row-right wev-paid">Paid</div></div>
+                <div className="wev-row"><div className="wev-icon"><Megaphone size={15} /></div><div><b>Water service notice</b><small>Pinned</small></div></div>
               </div>
             </div>
           </article>
@@ -74,12 +85,12 @@ export function FullScreenLandingCarousel() {
             <div className="wev-phone">
               <div className="wev-phone-screen">
                 <div className="wev-phone-heading">Announcements</div>
-                <div className="wev-row wev-announcement-row"><div className="wev-icon wev-blue">📣</div><div><span className="wev-tag wev-tag-pinned">PINNED</span> <span className="wev-tag">MAINTENANCE</span><b>Water service notice</b><small>Dec 9, 2026</small></div></div>
-                <div className="wev-row wev-announcement-row"><div className="wev-icon wev-orange">🎉</div><div><span className="wev-tag wev-tag-event">EVENT</span><b>Community clean-up</b><small>Dec 9, 2026</small></div></div>
-                <div className="wev-row wev-announcement-row"><div className="wev-icon wev-blue">🕘</div><div><span className="wev-tag">GENERAL</span><b>HOA office hours</b><small>Dec 9, 2026</small></div></div>
+                <div className="wev-row wev-announcement-row"><div className="wev-icon wev-blue"><Megaphone size={15} /></div><div><span className="wev-tag wev-tag-pinned">PINNED</span> <span className="wev-tag">MAINTENANCE</span><b>Water service notice</b><small>Dec 9, 2026</small></div></div>
+                <div className="wev-row wev-announcement-row"><div className="wev-icon wev-orange"><PartyPopper size={15} /></div><div><span className="wev-tag wev-tag-event">EVENT</span><b>Community clean-up</b><small>Dec 9, 2026</small></div></div>
+                <div className="wev-row wev-announcement-row"><div className="wev-icon wev-blue"><Clock size={15} /></div><div><span className="wev-tag">GENERAL</span><b>HOA office hours</b><small>Dec 9, 2026</small></div></div>
               </div>
             </div>
-            <div className="wev-float wev-announcement-float">🔔 3 new updates</div>
+            <div className="wev-float wev-announcement-float"><BellRing size={14} /> 3 new updates</div>
             <img alt="" className="wev-cat wev-cat-announcement" src="/wevone-cat-wave.webp" />
           </article>
 
@@ -96,7 +107,7 @@ export function FullScreenLandingCarousel() {
                   <span className="wev-pin wev-pin-4" /><span className="wev-pin wev-pin-big" /><span className="wev-pin wev-pin-5" />
                   <span className="wev-pin wev-pin-6" /><span className="wev-pin wev-pin-7" />
                 </div>
-                <div className="wev-map-search">🔍 House No. 12</div>
+                <div className="wev-map-search"><Search size={13} /> House No. 12</div>
                 <div className="wev-map-found"><b>House No. 12</b><br /><small>Wood Estate Village Phase 1</small></div>
               </div>
             </div>
@@ -109,13 +120,13 @@ export function FullScreenLandingCarousel() {
             <div className="wev-phone">
               <div className="wev-phone-screen">
                 <div className="wev-phone-heading">Recent transactions</div>
-                <div className="wev-row"><div className="wev-icon">✓</div><div><b>2027-02 · MAYA</b><small>Dec 11, 2026</small></div><div className="wev-row-right">₱500</div></div>
-                <div className="wev-row"><div className="wev-icon">✓</div><div><b>2027-01 · MAYA</b><small>Dec 10, 2026</small></div><div className="wev-row-right">₱500</div></div>
-                <div className="wev-row"><div className="wev-icon">✓</div><div><b>2026-12 · GCASH</b><small>Dec 10, 2026</small></div><div className="wev-row-right">₱500</div></div>
-                <div className="wev-row wev-all-caught-up"><div className="wev-icon">🧾</div><div><b>0 outstanding</b><small>You're all caught up</small></div></div>
+                <div className="wev-row"><div className="wev-icon"><Check size={15} /></div><div><b>2027-02 · MAYA</b><small>Dec 11, 2026</small></div><div className="wev-row-right">₱500</div></div>
+                <div className="wev-row"><div className="wev-icon"><Check size={15} /></div><div><b>2027-01 · MAYA</b><small>Dec 10, 2026</small></div><div className="wev-row-right">₱500</div></div>
+                <div className="wev-row"><div className="wev-icon"><Check size={15} /></div><div><b>2026-12 · GCASH</b><small>Dec 10, 2026</small></div><div className="wev-row-right">₱500</div></div>
+                <div className="wev-row wev-all-caught-up"><div className="wev-icon"><ReceiptText size={15} /></div><div><b>0 outstanding</b><small>You're all caught up</small></div></div>
               </div>
             </div>
-            <div className="wev-float wev-records-float">🧾 Receipt saved</div>
+            <div className="wev-float wev-records-float"><ReceiptText size={14} /> Receipt saved</div>
             <img alt="" className="wev-cat wev-cat-records" src="/wevone-cat-pose.webp" />
           </article>
 
@@ -125,10 +136,10 @@ export function FullScreenLandingCarousel() {
             <div className="wev-phone">
               <div className="wev-phone-screen">
                 <div className="wev-phone-heading">Submit a concern</div>
-                <div className="wev-row wev-concern-category"><div className="wev-icon wev-orange">🔧</div><div><small>Category</small><b>Maintenance</b></div></div>
+                <div className="wev-row wev-concern-category"><div className="wev-icon wev-orange"><Wrench size={15} /></div><div><small>Category</small><b>Maintenance</b></div></div>
                 <div className="wev-row wev-concern-message"><small>Message</small><b>The street light near Block 5 has been out for three nights.</b></div>
                 <div className="wev-due wev-send-concern"><div>Send to HOA</div></div>
-                <div className="wev-row"><div className="wev-icon">💬</div><div><b>Drainage cleaning</b><small>In review</small></div></div>
+                <div className="wev-row"><div className="wev-icon"><MessageCircle size={15} /></div><div><b>Drainage cleaning</b><small>In review</small></div></div>
               </div>
             </div>
             <img alt="" className="wev-cat wev-cat-concerns" src="/wevone-cat-wave.webp" />
